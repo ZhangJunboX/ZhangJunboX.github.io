@@ -28,91 +28,125 @@
   <p class="authors"><span class="me"><b>Junbo Zhang</b><sup>1</sup></span>, <span><a href="https://wanweiwei07.github.io/">Weiwei Wan</a><sup>1*</sup></span>, <span>Miki Fujita<sup>2</sup></span>, <span>Ryoichi Sato<sup>2</sup></span>, <span>Nobuyuki Tanaka<sup>3</sup></span>, <span>Masami Hirai<sup>2</sup></span>, <span><a href="https://www.roboticmanipulation.org/">Kensuke Harada</a><sup>1</sup></span>, <span>Koichi Takahashi<sup>3</sup></span></p>
   <div class="affils"><span><sup>1</sup>Graduate School of Engineering Science, The University of Osaka</span><span><sup>2</sup>RIKEN Center for Sustainable Resource Science</span><span><sup>3</sup>RIKEN Center for Biosystems Dynamics Research</span></div>
   <p class="venue-line">Manuscript in preparation, 2026<br><span class="small muted">* Corresponding author</span></p>
-  <div class="btns"><span class="btn off" title="Not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v14H6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 2v6h6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Paper <small>soon</small></span><a class="btn ghost" href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5v16h3M16 4h3v16h-3" fill="none" stroke="currentColor" stroke-width="2"/></svg>BibTeX</a></div>
+  <div class="btns"></div>
 </header>
 
-<figure class="figure teaser">
-  <img src="img/fig1_capper.jpg" alt="CAD model of the capper" width="1495" height="890">
-  <figcaption><b>The capper.</b> (a) The microtube hangs by its rim in the seat; the Eject Lever lifts it when the robot presses the lever’s front end.
-    (b) Moving parts: the Rocker’s lift arm raises the passive cross bar to open the lid, and its press bar shuts it.</figcaption>
-</figure>
+<p class="tldr"><b>Problem.</b> Unsnapping a hinged lid takes a large pull at the tab, and the same pull drags the tube out of its holder.
+  <b>Answer.</b> One servo opens, closes and presses the lid. A smooth seat with rubber at a single spot holds the tube while the lid pulls on it,
+  and lets it go when the robot pushes it out.</p>
 
-<p class="tldr"><b>In short.</b> Opening a hinged-lid microtube takes a large pull at the tab, and the same pull drags the tube out of its holder.
-  We open, close and press the lid with <b>one servo</b>, and hold the tube <b>without a clamp</b>: a seat with rubber only at its back-top
-  self-locks while the lid is pulled, but leaves the smooth wall for ejection, so the robot can pry the tube out with a light push.</p>
-
-<dl class="facts"><dt>Actuators</dt><dd>One servo opens, closes and presses the lid, and catches the ejected tube.</dd><dt>Opening</dt><dd>Rubber only at the back-top of the seat: tube self-locks, peak torque 0.302 ± 0.064 N·m (30 openings). Rubber all around: 0.402 ± 0.063 N·m. No rubber or bottom rubber only: the tube lifts and jams until the servo stalls.</dd><dt>Ejection</dt><dd>9.55 ± 1.18 N with back-top rubber, against 54.86 ± 1.85 N with rubber all around (30 ejections per layout).</dd><dt>Scope</dt><dd>Tested with 5 mL hinged-lid microtubes. The quasi-static model predicts self-locking for friction coefficients of 1.32 or more.</dd></dl>
-
-<section class="p-sec" id="mechanism">
-  <h2>One Servo, Three Jobs</h2>
-  <div class="split">
-    <figure class="figure"><img src="img/fig2_cycle.jpg" alt="Four CAD views of one cycle" width="1142" height="974">
-      <figcaption>(a) Home. (b) Open: the lift arm raises the cross bar, which raises the tab. (c) Close: the press bar pushes the lid down.
-        (d) Press: the cross bar has stopped on the seat while the Rocker keeps turning. A cross bar fixed to the Rocker (red) would hit the seat.</figcaption></figure>
-    <ol class="steps">
-      <li><b>Open.</b> The lift arm pushes the passive cross bar up under the tab; the lid unsnaps and swings over.</li>
-      <li><b>Close and press.</b> Turning back, the press bar shuts the lid. The cross bar rides down with the lid and stops on the seat edge,
-        while the Rocker turns on and presses the lid until the servo stalls.</li>
-      <li><b>Catch.</b> During ejection the Rocker waits with its press bar over the cap and stops the tube when it jumps free.</li>
-    </ol>
+<section class="p-sec" id="contributions">
+  <h2>What Is New</h2>
+  <div class="contrib">
+    <div><span class="n">1</span><h3>One servo, three jobs</h3>
+      <p>The servo opens, closes and presses the lid, and catches the ejected tube. A passive cross bar that the Rocker can push up but not pull down
+        does the work of a second motor.</p></div>
+    <div><span class="n">2</span><h3>A seat that grips in one direction</h3>
+      <p>Rubber only at the back-top of a smooth sleeve wedges the tube while the lid pulls on it, and is not touched when the tube is pushed out.
+        No clamp, no extra actuator, no moving part.</p></div>
+    <div><span class="n">3</span><h3>A model that picks the layout</h3>
+      <p>A planar quasi-static model predicts self-locking once the rubber’s friction coefficient reaches 1.32. Tests with four rubber layouts
+        match its predictions.</p></div>
   </div>
-  <div class="callout"><b>Why it works.</b> The cross bar is not fixed to the Rocker: it follows the Rocker while opening and is left behind while closing.
-    This one-way coupling does the job of a second motor. The cross bar also pivots near the lid’s own hinge, so it slides only about 2.6 mm on the tab over the whole opening.</div>
+  <p class="muted small">Earlier cappers hold the tube down with pressing members, some driven by their own motor. Here the holding force comes from the opening force itself.</p>
+</section>
+
+<section class="p-sec" id="how">
+  <h2>How It Works</h2>
+  <div id="capper-anim" class="ca">
+    <div class="ca-stage"></div>
+    <div class="ca-side">
+      <div class="ca-cap"><div class="ca-cap-title"></div><p class="ca-cap-text"></p></div>
+      <div class="ca-chips"><button type="button" class="ca-chip" data-step="0">Home</button><button type="button" class="ca-chip" data-step="1">Open</button><button type="button" class="ca-chip" data-step="2">Close and press</button><button type="button" class="ca-chip" data-step="3">Catch pose</button><button type="button" class="ca-chip" data-step="4">Eject</button><button type="button" class="ca-chip" data-step="5">Catch</button></div>
+      <div class="ca-ctrl"><button type="button" class="ca-play" aria-pressed="true">Pause</button>
+        <input type="range" class="ca-slider" min="0" max="1000" value="0" aria-label="Animation time"></div>
+      <p class="muted small">Side section through the tube axis. Part shapes are simplified; pivot positions and servo angles follow the paper.</p>
+    </div>
+  </div>
+  <div class="callout"><b>The trick.</b> The cross bar is not fixed to the Rocker. It follows the Rocker while opening and is left on the seat while closing,
+    so the Rocker can turn on and press the lid; a cross bar fixed to the Rocker would run into the seat. Its pivot sits at the lid’s own hinge,
+    so it slides only about 2.6 mm on the tab over the 95° opening, against about 20 mm with a pivot above the tube centre.</div>
 </section>
 
 <section class="p-sec" id="seat">
-  <h2>A Seat That Grips in One Direction</h2>
-  <div class="split">
-    <figure class="figure"><img src="img/fig3a_contacts.jpg" alt="Contact points in opening and ejection" width="1238" height="979">
-      <figcaption>Opening tilts the tube onto the back-top <i>W</i><sub>1</sub> and front-bottom <i>W</i><sub>3</sub>; ejection tilts it the other way,
-        onto <i>W</i><sub>2</sub> and <i>W</i><sub>4</sub>.</figcaption></figure>
-    <div>
-      <p>A planar quasi-static model shows that the lid’s pull and the lever’s push tilt the tube in opposite directions.
-        Friction at the back-top adds to the opening tilt, so with rubber there the harder the lid pulls, the harder the tube is wedged.</p>
-      <p>The back-top is never loaded during ejection, so the same rubber costs nothing when the tube is pushed out.
-        Rubber all around the bore also holds the tube, but jams it on the way out.</p>
+  <h2>Why the Seat Grips in One Direction</h2>
+  <p>Opening tilts the tube onto the back-top <i>W</i><sub>1</sub> and the front-bottom <i>W</i><sub>3</sub>. Ejection tilts it the other way,
+    onto <i>W</i><sub>2</sub> and <i>W</i><sub>4</sub>. The back-top is loaded only in opening, so rubber there holds the tube when the lid pulls
+    and stays idle when the lever pushes. Pick a layout to compare:</p>
+  <div id="seat-explorer" class="sx">
+    <div class="sx-btns" role="group" aria-label="Rubber layout">
+      <button type="button" class="sx-btn" data-lay="none">No rubber</button>
+      <button type="button" class="sx-btn" data-lay="bottom">Bottom only</button>
+      <button type="button" class="sx-btn" data-lay="full">Full back wall</button>
+      <button type="button" class="sx-btn" data-lay="top">Top only (proposed)</button>
     </div>
+    <div class="sx-grid">
+      <div class="sx-open"><h3>Opening</h3><div class="sx-fig"></div><p class="sx-model"></p><p class="sx-meas"></p></div>
+      <div class="sx-eject"><h3>Ejection</h3><div class="sx-fig"></div><p class="sx-model"></p><p class="sx-meas"></p></div>
+    </div>
+    <p class="sx-verdict"></p>
+    <p class="muted small">Red: normal forces from the wall. Green: friction on the tube, thick where it acts on rubber. Black: rubber. Tilt exaggerated.</p>
   </div>
-  <figure class="figure fig-sm"><img src="img/fig4_rho_curves.jpg" alt="Resistance ratio versus rubber friction" width="1268" height="700">
-    <figcaption>Resistance ratio versus the rubber’s friction coefficient. Opening (left): the tube stays when the ratio reaches 1.
-      Ejection (right): rubber at the back-top leaves the ratio unchanged, while rubber all around raises it about five-fold at μ = 1.5.</figcaption></figure>
+  <details class="more-box"><summary>Model details</summary>
+    <ul class="tight-list">
+      <li>Planar and quasi-static: a rigid tube of radius 8.75 mm guided over 25 mm, touching the bore at two diagonal points.</li>
+      <li>The tube stays if the resistance ratio ρ = (μ<sub>i</sub>N<sub>i</sub> + μ<sub>j</sub>N<sub>j</sub>) / f<sub>z</sub> ≥ 1. Friction and lift both grow with the load,
+        so ρ depends only on the load’s direction: with ρ ≥ 1 no load in that direction moves the tube.</li>
+      <li>Friction coefficients: 0.3 for polypropylene on PLA, 1.5 on the grip tape.</li>
+      <li>Opening: ρ = 0.24 on a bare seat. Rubber at <i>W</i><sub>1</sub> gives 1.13 and self-locks for μ ≥ 1.32; rubber at <i>W</i><sub>3</sub> alone would need μ ≥ 8.2,
+        because its friction works against the tilt.</li>
+      <li>Ejection: the lever pushes 74° from the vertical, so ρ = 2.71 on bare PLA. Rubber at <i>W</i><sub>1</sub> leaves it unchanged; rubber all around raises it to 13.6 at μ = 1.5.</li>
+    </ul>
+    <figure class="figure fig-sm"><img src="img/fig4_rho_curves.jpg" alt="Resistance ratio versus rubber friction" width="1268" height="700" loading="lazy">
+      <figcaption>Resistance ratio against the rubber’s friction coefficient, for no rubber, rubber at <i>W</i><sub>1</sub>, and rubber all around.
+        (a) Opening: the tube stays for ρ ≥ 1. (b) Ejection: a larger ρ needs a larger push.</figcaption></figure>
+  </details>
 </section>
 
 <section class="p-sec" id="experiments">
   <h2>Experiments</h2>
-  <figure class="figure"><img src="img/fig_layouts.jpg" alt="Four rubber layouts compared" width="2000" height="761">
-    <figcaption>Four back-wall rubber layouts in opening (top) and ejection (bottom). Only rubber at the back-top passes both.</figcaption></figure>
+  <div class="split">
+    <dl class="facts"><dt>Prototype</dt><dd>3D-printed PLA base, Dynamixel XH430 servo in current-based position control, 5 mL hinged-lid microtubes. Seat bore 18.0 mm for a 17.5 mm tube; rubber is 1 mm grip tape (3M TB641).</dd><dt>Layouts</dt><dd>No rubber, bottom only (<i>W</i><sub>4</sub>), full back wall (<i>W</i><sub>1</sub> + <i>W</i><sub>4</sub>), top only (<i>W</i><sub>1</sub>, proposed).</dd><dt>Opening</dt><dd>Peak servo torque over 30 consecutive opens of one tube per layout.</dd><dt>Ejection</dt><dd>Force to eject the tube, measured with an IMADA DST-200N gauge, 30 trials per layout.</dd></dl>
+    <figure class="figure"><img src="img/fig1_capper.jpg" alt="CAD model of the capper" width="1495" height="890" loading="lazy" style="--mw:460px">
+      <figcaption>The capper (a) and its moving parts (b).</figcaption></figure>
+  </div>
+</section>
+
+<section class="p-sec" id="results">
+  <h2>Results</h2>
+  <ul class="tight-list key">
+    <li>Only rubber at the back-top passes both tests: it holds the tube in opening and lets it go with 9.55 ± 1.18 N (at most 11.9 N).</li>
+    <li>Against full back-wall rubber, it needs 25 % less opening torque (0.302 vs 0.402 N·m) and 83 % less ejection force (9.55 vs 54.86 N).</li>
+    <li>Without rubber at the back-top, the lid pulls the tube out: it jams at q = +55.9° and the servo stops at 0.954 N·m.</li>
+  </ul>
   <div class="table-wrap">
     <table class="data">
-      <thead><tr><th>Back-wall rubber</th><th>Opening</th><th>Peak opening torque (N·m)</th><th>Ejection force (N)</th></tr></thead>
+      <thead><tr><th>Back-wall rubber</th><th>Opening</th><th>Peak opening torque (N·m)</th><th>Ejection force (N)</th><th>Verdict</th></tr></thead>
       <tbody>
-        <tr><td>None (bare PLA)</td><td>tube lifts and jams</td><td>0.954 (stall)</td><td>—</td></tr>
-        <tr><td>Bottom only</td><td>tube lifts and jams</td><td>0.954 (stall)</td><td>39.97 ± 4.55</td></tr>
-        <tr><td>Full (top + bottom)</td><td>self-locks</td><td>0.402 ± 0.063</td><td>54.86 ± 1.85</td></tr>
-        <tr class="best"><td>Top only (proposed)</td><td>self-locks</td><td>0.302 ± 0.064</td><td>9.55 ± 1.18</td></tr>
+        <tr><td>None</td><td>tube lifts and jams</td><td>0.954 (stall)</td><td>not measured</td><td>fails</td></tr>
+        <tr><td>Bottom only</td><td>tube lifts and jams</td><td>0.954 (stall)</td><td>39.97 ± 4.55</td><td>fails</td></tr>
+        <tr><td>Full back wall</td><td>self-locks</td><td>0.402 ± 0.063</td><td>54.86 ± 1.85</td><td>excess force</td></tr>
+        <tr class="best"><td>Top only (proposed)</td><td>self-locks</td><td>0.302 ± 0.064</td><td>9.55 ± 1.18</td><td>best</td></tr>
       </tbody>
-      <caption>Torque: 30 openings each for full and top rubber. Force: 30 ejections per layout. 5 mL hinged-lid microtubes, Dynamixel XH430 servo.</caption>
+      <caption>Mean ± SD over 30 trials; stall values from single runs. Opening peaks fell by 29 % (full) and 41 % (top) over the 30 opens
+        as the lid’s press fit wore in; the highest peak, 0.657 N·m, stayed 1.45 times below the stall.</caption>
     </table>
   </div>
 </section>
 
-<section class="p-sec" id="video">
-  <h2>Video</h2>
-  <div class="vcard"><span class="play off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg></span><div><b>Video coming soon</b><div class="muted small">One full cycle with a robot arm: place the tube, open, close and press the lid, press the Eject Lever, catch and take out the tube.</div></div></div>
+<section class="p-sec" id="limits">
+  <h2>Limitations</h2>
+  <ul class="tight-list">
+    <li>The model is planar, quasi-static and rigid; it ignores the tube’s weight and the rubber’s compliance.</li>
+    <li>Ejection relies on deformation: the rigid model predicts a jam even on bare PLA, but in practice the lever’s slot dents the soft cone and turns the push upward.</li>
+    <li>The torque test used one tube per layout, so lid wear-in and tube-to-tube variation are not separated.</li>
+    <li>Full cycles with a robot arm (success rate, cycle time) and 1.5 mL and 2 mL tubes are still to be tested. The rubber’s friction must stay above 1.32 as it wears.</li>
+  </ul>
 </section>
 
-<section class="p-sec" id="bibtex">
-  <h2>BibTeX</h2>
-  <div class="bibtex"><button type="button" class="copy-btn" data-copy="bib-capper">Copy</button><pre id="bib-capper">@misc{zhang2026capper,
-  title  = {A Single-Servo Capper for Hinged-Lid Microtubes
-            With a Direction-Selective Friction Seat},
-  author = {Zhang, Junbo and Wan, Weiwei and Fujita, Miki and Sato, Ryoichi
-            and Tanaka, Nobuyuki and Hirai, Masami and Harada, Kensuke
-            and Takahashi, Koichi},
-  note   = {Manuscript in preparation},
-  year   = {2026}
-}</pre></div>
-</section>
+<script src="capper-anim.js" defer></script>
+
+
 <div class="pnav"><span></span><a href="../rack-gripper/index.html" style="text-align:right"><span class="lbl">Older →</span>Multi-Stage Rack-and-Pinion Gripper</a></div>
 <p class="small" style="margin-top:26px"><a href="../../index.html">← Back to homepage</a> · <a href="../../projects.html">All projects</a></p>
 </main>
