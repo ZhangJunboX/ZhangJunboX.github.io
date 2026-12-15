@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Multi-Stage Rack-and-Pinion Gripper · Junbo Zhang</title>
-<meta name="description" content="Stacked rack-and-pinion stages keep the hand as narrow as its palm for small openings and telescope out to about three times the palm width for large objects.">
+<meta name="description" content="Stacked rack-and-pinion layers with flipped racks give a 65 mm-wide gripper a 132 mm stroke; the hand keeps its width until the opening exceeds it.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/css/site.css">
 </head>
@@ -21,30 +21,63 @@
   <div class="btns"><a class="btn" href="#video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>Video</a><a class="btn" href="https://newswitch.jp/p/45021"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 9h7M7 13h7M7 16h4" stroke="currentColor" stroke-width="2"/></svg>Press</a><a class="btn ghost" href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5v16h3M16 4h3v16h-3" fill="none" stroke="currentColor" stroke-width="2"/></svg>BibTeX</a></div>
 </header>
 
-<figure class="figure teaser framed">
-  <img src="img/concept.svg" alt="Schematic of the gripper at small and large opening" width="1100" height="420">
-  <figcaption>Schematic only, not to scale, and not the exact kinematics. Left: for small openings the hand is no wider than its palm.
-    Right: for large openings the stacked rack stages telescope out.</figcaption>
-</figure>
+<div class="split wide-left teaser">
+  <div>
+    <p class="tldr"><b>In short.</b> A rack-and-pinion parallel gripper usually needs a palm as long as its stroke. We stack rack-and-pinion layers
+      into a telescoping mechanism, so the fingers move at a multiple of the input speed, and flip the driven rack in each layer, so the racks
+      leave the palm in the right order. The hand keeps its width until the opening is larger than the hand itself.
+      A two-layer prototype built for the DENSO COBOTTA reaches a 132 mm stroke with a 65 mm hand width.</p>
+    <p class="muted small">Figures and numbers on this page are from the extended version of this work.</p>
+  </div>
+  <figure class="figure"><img src="img/fig5_prototype.jpg" alt="The prototype gripper and its layers" width="1100" height="791">
+    <figcaption>The prototype (a), its basic and two-gear layers (b), linear guides and connecting plate (c.1), and the motor drive (c.2).</figcaption></figure>
+</div>
 
-<p class="tldr"><b>In short.</b> A rack-and-pinion parallel gripper usually needs a palm as wide as its stroke. We stack several rack-and-pinion stages
-  so that each stage adds travel, and reverse how gears and racks are coupled so the stages cancel out inside the palm.
-  The hand can therefore work inside a box with a palm-sized body, then open wide to pick up the whole box.</p>
-
-<div class="stats" role="list"><div class="stat" role="listitem"><div class="v">3<span class='u'>stages</span></div><div class="k">finger travel ×3, grip force ÷3 in the three-stage prototype</div></div><div class="stat" role="listitem"><div class="v">≈3<span class='u'>× W</span></div><div class="k">maximum opening, relative to the palm width W</div></div><div class="stat" role="listitem"><div class="v">1<span class='u'>× W</span></div><div class="k">openings up to this size do not widen the hand</div></div><div class="stat" role="listitem"><div class="v">JP 7791600</div><div class="k">granted Japanese patent on the mechanism</div></div></div>
-<p class="small muted">Figures as reported by Nikkan Kogyo Shimbun (Newswitch), March 2025.</p>
+<div class="stats" role="list"><div class="stat" role="listitem"><div class="v">132<span class='u'>mm</span></div><div class="k">full stroke of the two-layer prototype</div></div><div class="stat" role="listitem"><div class="v">65<span class='u'>mm</span></div><div class="k">hand width, unchanged for openings up to about 65 mm</div></div><div class="stat" role="listitem"><div class="v">2.03</div><div class="k">stroke-to-hand-width ratio (stock COBOTTA gripper: 0.50)</div></div><div class="stat" role="listitem"><div class="v">≈70<span class='u'>N</span></div><div class="k">average finger force between 20 and 50 mm</div></div></div>
 
 <section class="p-sec" id="idea">
   <h2>Key Idea</h2>
   <div class="grid2">
-    <div class="callout"><b>Stack the stages.</b> Each additional rack-and-pinion stage multiplies the finger travel produced by the motor,
-      trading grip force for stroke. More stages give a longer stroke; around three times is the practical sweet spot, and four to five is the expected limit.</div>
-    <div class="callout"><b>Cancel the growth.</b> Simply chaining racks would make the palm grow with the opening.
-      Reversing the direction in which gears and racks are connected cancels that motion, so the hand keeps its palm width until the fingers pass it.</div>
+    <figure class="figure"><img src="img/fig2_compactness.jpg" alt="Simple stacking widens the hand" width="900" height="1015" style="max-width:380px">
+      <figcaption>Simple stacking: the outer rack crosses the palm boundary as soon as the gripper opens, so the hand widens at once.</figcaption></figure>
+    <figure class="figure"><img src="img/fig4_telescoping.jpg" alt="Two-gear units with flipped racks" width="1000" height="1084" style="max-width:400px">
+      <figcaption>Two-gear units with a flipped rack: the racks start inside the palm (b) and only extend beyond it for large openings (c).</figcaption></figure>
   </div>
-  <h3>Where it helps</h3>
-  <p>One hand can pack items into a box while staying small, then spread its fingers to lift the box. Work inside boxes or machines that would
-    otherwise need a separate narrow hand, or a second arm, is the target, for example in logistics, manufacturing lines and fixtures.</p>
+  <p>Each stacked layer adds the motion of the one below it, so with <i>i</i> layers the finger moves at (<i>i</i>+1) times the input speed
+    and delivers 1/(<i>i</i>+1) of the input force. In the upper layers, a two-gear unit with a flipped rack moves the meshing point inward,
+    which lets each rack start inside the palm. Choosing the initial offsets so that a rack never leaves the palm before the rack above it
+    keeps the hand at palm width during the first part of the stroke.</p>
+</section>
+
+<section class="p-sec" id="results">
+  <h2>Evaluation</h2>
+  <div class="split">
+    <figure class="figure"><img src="img/fig8_evaluation.jpg" alt="Positioning error and grip force" width="1000" height="959" style="max-width:400px">
+      <figcaption>(a) Measured minus theoretical finger position over the stroke. (b) Peak grip force at five positions.</figcaption></figure>
+    <div>
+      <p>Tracked by motion capture at 11 positions, the mean absolute positioning error was 0.82 mm while opening and 0.55 mm while closing.
+        The finger force averaged about 70 N between 20 and 50 mm, about 81 % of the ideal one-side bound of 86.4 N.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Gripper</th><th>Stroke (mm)</th><th>Hand width (mm)</th><th>Ratio</th></tr></thead>
+          <tbody>
+            <tr><td>Stock COBOTTA gripper</td><td>30</td><td>60</td><td>0.50</td></tr>
+            <tr><td>Robotiq 2F-85</td><td>85</td><td>126.4</td><td>0.67</td></tr>
+            <tr><td>Robotiq 2F-140</td><td>140</td><td>126.4</td><td>1.11</td></tr>
+            <tr><td>Single-rail gripper (ours)</td><td>80</td><td>75</td><td>1.07</td></tr>
+            <tr class="best"><td>Proposed</td><td>132</td><td>65</td><td>2.03</td></tr>
+          </tbody>
+          <caption>Only the proposed gripper keeps a constant hand width during the initial opening.</caption>
+        </table>
+      </div>
+      <p>In simulated grasp planning with 23 YCB objects, the proposed gripper had the highest success rate for 13 objects in an open workspace,
+        and combined high success rates with large candidate sets in a confined corner.</p>
+    </div>
+  </div>
+
+  <h3>Microplate handling</h3>
+  <figure class="figure"><img src="img/fig12_demo.jpg" alt="Microplate handling with the gripper" width="1100" height="1072" style="max-width:640px">
+    <figcaption>(a) Grasping a plate across its longer side with the full stroke. (b) Adjusting its pose. (c) Inserting it through the narrow door of a precision balance at constant hand width.</figcaption></figure>
 </section>
 
 <section class="p-sec" id="video">

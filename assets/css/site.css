@@ -454,3 +454,6 @@ a.todo-link, .side-links a.todo-link { color: var(--todo); border-bottom: 1px da
 /* Short Japanese note at the bottom of the homepage */
 .ja-note > h2 { font-size: 1rem; color: var(--muted); font-weight: 600; }
 .ja-note p { font-size: .88rem; line-height: 1.75; color: var(--ink-2); font-family: "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", var(--sans); }
+.tri { gap: 28px; }
+.topic h3 { margin-top: 12px; }
+.topic p { font-size: .9rem; color: var(--muted); }
