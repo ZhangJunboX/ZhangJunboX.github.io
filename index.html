@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Junbo Zhang</title>
-<meta name="description" content="Junbo Zhang, Ph.D. candidate in robotics at the University of Osaka: grippers, compact mechanisms and laboratory automation.">
+<meta name="description" content="Junbo Zhang, Ph.D. candidate at the University of Osaka: robot hands and compact mechanisms for laboratory automation.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
@@ -28,53 +28,103 @@
 </aside>
 <main class="main">
 
-<section class="msec" id="about">
-  <h2>About</h2>
-  <p>I am a third-year Ph.D. candidate in the <a href="https://www.roboticmanipulation.org/english/">Harada Lab</a>
-    at the Graduate School of Engineering Science, <a href="https://www.osaka-u.ac.jp/en">The University of Osaka</a>,
-    advised by <a href="https://www.roboticmanipulation.org/">Prof. Kensuke Harada</a> and <a href="https://wanweiwei07.github.io/">Assoc. Prof. Weiwei Wan</a>,
-    and expect to graduate in September 2027. Before coming to Osaka I studied at <a href="https://ev.buaa.edu.cn/">Beihang University</a>.
-    I am also a trainee at the <a href="https://www.bdr.riken.jp/en/">RIKEN Center for Biosystems Dynamics Research</a>,
-    where I work on automating plant-biology experiments.</p>
-  <p>I design <b>robot grippers and compact mechanisms</b>, mostly for laboratory automation: end-effectors that let a collaborative robot
-    use ordinary lab tools such as manual pipettes and microtubes, and grippers that stay small yet open wide.
-    This work has been published in <b>IEEE T-ASE</b>, received the <b>ROBOMECH Award</b> from JSME in 2026, and led to a granted Japanese patent.</p>
-  <p><span class="muted">Research interests:</span> robotics, gripper design, mechanism design, laboratory automation, robotic manipulation.</p>
-</section>
-
-<section class="msec" id="education">
-  <h2>Education</h2>
-  <ul class="edu">
-    <li><span class="when">2023 – 2027 (expected)</span>
-      <div><b>Ph.D.</b>, Department of Systems Innovation, Graduate School of Engineering Science, The University of Osaka
-        <div class="muted small">Advisors: Prof. Kensuke Harada and Assoc. Prof. Weiwei Wan</div></div></li>
-    <li><span class="when">2021 – 2023</span>
-      <div><b>M.Eng.</b>, Department of Systems Innovation, Graduate School of Engineering Science, The University of Osaka</div></li>
-    <li><span class="when">2016 – 2020</span>
-      <div><b>Bachelor’s degree</b>, Beihang University, Beijing, China <span class="todo">[School, Major]</span></div></li>
+<header class="intro" id="about">
+  <h1>Robot hands and compact mechanisms for laboratory automation</h1>
+  <p class="lead">Third-year Ph.D. candidate in the <a href="https://www.roboticmanipulation.org/english/">Harada Lab</a>,
+    <a href="https://www.osaka-u.ac.jp/en">The University of Osaka</a>, graduating in September 2027.
+    I design end-effectors that let a collaborative robot use the tools scientists already have, and grippers that open wide but stay small,
+    with plant-biology experiments at <a href="https://www.bdr.riken.jp/en/">RIKEN BDR</a> as a testbed.</p>
+  <ul class="proof" aria-label="Highlights">
+    <li><a href="#w-pipette">IEEE T-ASE 2024</a></li>
+    <li><a href="#w-gripper">ROBOMECH Award 2026</a></li>
+    <li><a href="achievements.html#patents">Japanese Patent No. 7791600</a></li>
+    <li><a href="#w-pipette">Used in plant experiments at RIKEN</a></li>
   </ul>
-</section>
+</header>
 
 <section class="msec" id="research">
   <h2>Research <a class="more" href="projects.html">All projects →</a></h2>
-  <div class="tri">
-    <article class="topic">
-      <a href="projects.html#grip"><img src="projects/rack-gripper/img/thumb.jpg" alt="Compact grippers with a large stroke" loading="lazy"></a>
-      <h3><a href="projects.html#grip">Compact grippers with a large stroke</a></h3>
-      <p>A 65 mm-wide parallel gripper with a 132 mm stroke.</p>
-    </article>
-    <article class="topic">
-      <a href="projects.html#pip"><img src="projects/pipette-tase/img/fig18_ripps.jpg" alt="Robotic pipetting in everyday labs" loading="lazy"></a>
-      <h3><a href="projects.html#pip">Robotic pipetting in everyday labs</a></h3>
-      <p>A collaborative robot that uses a scientist’s own manual pipette.</p>
-    </article>
-    <article class="topic">
-      <a href="projects.html#dev"><img src="projects/capper/img/fig1_capper.jpg" alt="One-motor devices for lab automation" loading="lazy"></a>
-      <h3><a href="projects.html#dev">One-motor devices for lab automation</a></h3>
-      <p>A one-servo capper for hinged-lid microtubes.</p>
-    </article>
-  </div>
+
+  <article class="work" id="w-pipette">
+    <div class="media"><figure class="yt-wrap">
+  <a class="yt" data-yt="66N42HUH1io" href="https://www.youtube.com/watch?v=66N42HUH1io" target="_blank" rel="noopener" aria-label="Play video: Dispensing chemicals to the largest leaves of Arabidopsis plants">
+    <img src="assets/img/home/pipetting.jpg" alt="" loading="lazy">
+    <span class="yt-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg></span>
+  </a>
+  <figcaption><b>Dispensing chemicals to the largest leaves of Arabidopsis plants</b> · 2:23 · <a href="https://www.youtube.com/watch?v=66N42HUH1io">YouTube</a></figcaption>
+</figure></div>
+    <div class="txt">
+      <h3><a href="projects/pipette-tase/index.html">A robot that pipettes with an unmodified manual pipette</a></h3>
+      <p>A modified parallel gripper holds the pipette and presses its plunger and ejector. Two uncalibrated wrist cameras and a learned
+        classifier line the pipette up with its tips.</p>
+      <p class="result">100 % tip attachment in our experiments; used at RIKEN to dispense reagents onto 96 Arabidopsis plants.</p>
+      <p class="ev">IEEE T-ASE 2024 · <a href="https://doi.org/10.1109/TASE.2023.3312657">paper</a> ·
+        <a href="https://arxiv.org/abs/2207.01214">arXiv</a> · <a href="projects/pipette-tase/index.html#video">paper video (3:43)</a> ·
+        <a href="projects/pipette-tase/index.html">project page</a></p>
+    </div>
+  </article>
+
+  <article class="work" id="w-gripper">
+    <div class="media"><figure class="yt-wrap">
+  <a class="yt" data-yt="tPv1S8uHi-o" href="https://www.youtube.com/watch?v=tPv1S8uHi-o" target="_blank" rel="noopener" aria-label="Play video: Demonstration of the gripper">
+    <img src="assets/img/home/gripper.jpg" alt="" loading="lazy">
+    <span class="yt-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg></span>
+  </a>
+  <figcaption><b>Demonstration of the gripper</b> · 0:25 · <a href="https://www.youtube.com/watch?v=tPv1S8uHi-o">YouTube</a></figcaption>
+</figure></div>
+    <div class="txt">
+      <h3><a href="projects/rack-gripper/index.html">A palm-sized gripper with a 132 mm stroke</a></h3>
+      <p>Rack-and-pinion layers stacked into a telescoping mechanism multiply the finger stroke. Flipping the driven rack in each layer keeps
+        the hand at palm width until the opening exceeds it.</p>
+      <p class="result">132 mm stroke from a 65 mm-wide hand: a stroke-to-width ratio of 2.03, against 1.11 for a Robotiq 2F-140.</p>
+      <p class="ev">ROBOMECH 2025 · ROBOMECH Award 2026 · Japanese Patent No. 7791600 ·
+        <a href="projects/rack-gripper/index.html">project page</a></p>
+    </div>
+  </article>
+
+  <article class="work compact" id="w-capper">
+    <div class="media"><a href="projects/capper/index.html"><img src="projects/capper/img/fig1_capper.jpg" alt="The single-servo capper" loading="lazy"></a></div>
+    <div class="txt">
+      <h3><a href="projects/capper/index.html">A one-servo capper for hinged-lid microtubes</a></h3>
+      <p>One servo opens, closes and presses the lid. A seat that grips the tube in one direction only replaces a clamp.</p>
+      <p class="ev">Manuscript in preparation · <a href="projects/capper/index.html">project page</a></p>
+    </div>
+  </article>
 </section>
+
+<section class="msec" id="publications">
+  <h2>Publications <a class="more" href="publications.html">BibTeX and co-authored work →</a></h2>
+  <ul class="hpubs">
+    <li><span class="k">Journal</span><div><a class="t" href="projects/pipette-tase/index.html">Integrating a Pipette Into a Robot Manipulator With Uncalibrated Vision and TCP for Liquid Handling</a><div class="a"><b>J. Zhang</b>, W. Wan*, N. Tanaka, M. Fujita, K. Takahashi, K. Harada</div><div class="v"><i>IEEE Transactions on Automation Science and Engineering</i>, 2024 · <a href="projects/pipette-tase/index.html">project</a> · <a href="https://doi.org/10.1109/TASE.2023.3312657">paper</a> · <a href="https://arxiv.org/abs/2207.01214">arxiv</a> · <a href="https://www.youtube.com/watch?v=QU8uzNsG83I">video</a></div></div></li>
+    <li><span class="k">Conference</span><div><a class="t" href="projects/rack-gripper/index.html">Compact Two-Finger Parallel Gripper with Large Stroke Using Multi-Stage Rack and Pinion</a><div class="a"><b>J. Zhang</b>, W. Wan, X. Yuan, K. Harada</div><div class="v">ROBOMECH 2025 (in Japanese) · ROBOMECH Award · <a href="projects/rack-gripper/index.html">project</a> · <a href="https://www.youtube.com/watch?v=tPv1S8uHi-o">video</a></div></div></li>
+    <li><span class="k">Conference</span><div><a class="t" href="projects/leaf-stimulation/index.html">Robotic Experiment for Chemical Stimulation on Single-leaf Samples in Plant Biology</a><div class="a"><b>J. Zhang</b>, W. Wan, N. Tanaka, M. Fujita, K. Takahashi, K. Harada</div><div class="v">ICAM 2024 · <a href="projects/leaf-stimulation/index.html">project</a> · <a href="https://www.youtube.com/watch?v=66N42HUH1io">video</a></div></div></li>
+    <li><span class="k">Conference</span><div><a class="t" href="projects/pipette-calibration/index.html">Autonomous Pipette Calibration Using a Robot and a Precision Balance</a><div class="a"><b>J. Zhang</b>, W. Wan, N. Tanaka, M. Fujita, K. Takahashi, K. Harada</div><div class="v">ROBOMECH 2023 (in Japanese) · <a href="projects/pipette-calibration/index.html">project</a> · <a href="https://doi.org/10.1299/jsmermd.2023.2A1-B17">J-STAGE</a> · <a href="https://www.youtube.com/watch?v=zeDdn4q88JU">video</a></div></div></li>
+    <li><span class="k">Conference</span><div><a class="t" href="projects/pipette-spiral/index.html">A Spiral Classifier for Robust Pipette-Tip Attachment</a><div class="a"><b>J. Zhang</b> et al.</div><div class="v">RSJ 2022, International Session · Best Presentation Award finalist · <a href="projects/pipette-spiral/index.html">project</a></div></div></li>
+    <li><span class="k">Manuscript</span><div><a class="t" href="projects/capper/index.html">A Single-Servo Capper for Hinged-Lid Microtubes With a Direction-Selective Friction Seat</a><div class="a"><b>J. Zhang</b>, W. Wan*, M. Fujita, R. Sato, N. Tanaka, M. Hirai, K. Harada, K. Takahashi</div><div class="v">In preparation, 2026 · <a href="projects/capper/index.html">project</a></div></div></li>
+  </ul>
+</section>
+
+<div class="cols2">
+  <section class="msec" id="education">
+    <h2>Education</h2>
+    <ul class="edu tight">
+      <li><span class="when">2023 – 2027</span>
+        <div>Ph.D. (expected), Systems Innovation, The University of Osaka
+          <div class="muted small">Advisors: <a href="https://www.roboticmanipulation.org/">Prof. Kensuke Harada</a>, <a href="https://wanweiwei07.github.io/">Assoc. Prof. Weiwei Wan</a></div></div></li>
+      <li><span class="when">2021 – 2023</span><div>M.Eng., Systems Innovation, The University of Osaka</div></li>
+      <li><span class="when">2016 – 2020</span><div>Bachelor’s degree, School of Mechanical Engineering and Automation, <a href="https://ev.buaa.edu.cn/">Beihang University</a></div></li>
+    </ul>
+  </section>
+  <section class="msec" id="honors">
+    <h2>Honors <a class="more" href="achievements.html">All →</a></h2>
+    <ul class="edu tight">
+      <li><span class="when">2026</span><div>ROBOMECH Award (Academic Research), JSME</div></li>
+      <li><span class="when">2026</span><div>Interdisciplinary Research Excellence Award, JSME (co-author)</div></li>
+      <li><span class="when">2025</span><div>Japanese Patent No. 7791600, robot hand driven by multi-layer racks</div></li>
+      <li><span class="when">2022</span><div>RSJ International Session Best Presentation Award, finalist</div></li>
+    </ul>
+  </section>
+</div>
 
 <section class="msec ja-note" id="ja" lang="ja">
   <h2>日本語</h2>
