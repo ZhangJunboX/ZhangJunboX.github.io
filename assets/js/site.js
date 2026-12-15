@@ -33,3 +33,24 @@
     a.setAttribute('title', addr);
   });
 })();
+
+/* Click-to-play YouTube: swap the thumbnail for the player. YouTube's player needs a web origin,
+   so when the page is opened from disk (file://) the link simply opens YouTube in a new tab. */
+(function () {
+  if (location.protocol === 'file:') return;
+  document.querySelectorAll('a.yt[data-yt]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + a.getAttribute('data-yt') + '?autoplay=1&rel=0';
+      f.title = a.getAttribute('aria-label') || 'YouTube video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.setAttribute('allowfullscreen', '');
+      f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      var box = document.createElement('div');
+      box.className = 'yt';
+      box.appendChild(f);
+      a.replaceWith(box);
+    });
+  });
+})();

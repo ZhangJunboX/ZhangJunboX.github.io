@@ -25,12 +25,13 @@ _source/cv-ja.html    日文简历的源文件，用来生成上面的 PDF；不
 
 ## 还需要补充的地方
 
-只剩两处，在页面上用橙色虚线框标出：
+只剩一处：**北航的学院和专业**。首页 `index.html` 里搜索 `[School, Major]`；日文简历在 `_source/cv-ja.html` 里搜索 `[学院・専攻]`。改完简历后，在浏览器里打开 `_source/cv-ja.html`，“打印 → 另存为 PDF”（A4，勾选背景图形），覆盖 `assets/cv/CV_Zhang_Junbo_ja.pdf`。
 
-1. **GitHub 链接**（左侧栏）：在 `index.html`、`projects.html`、`publications.html`、`achievements.html` 里搜索 `TODO: replace href`，把下一行的 `href="#"` 换成你的 GitHub 地址，并删掉 `todo-link` 这个 class。
-2. **北航的学院和专业**：首页 `index.html` 里搜索 `[School, Major]`；日文简历在 `_source/cv-ja.html` 里搜索 `[学院・専攻]`。改完简历后，在浏览器里打开 `_source/cv-ja.html`，“打印 → 另存为 PDF”（A4，勾选背景图形），覆盖 `assets/cv/CV_Zhang_Junbo_ja.pdf`。
+## 视频
 
-其余没法提供的信息（RSJ 2022 的合著者、ICAM 2024 的摘要、各篇的原图等）已经不再留空：RSJ 2022 的作者写成“Junbo Zhang et al.”，相关页面只写能确认的内容。
+论文页和 Achievements 页里的视频是“点一下才加载”的 YouTube 播放器：页面先显示 YouTube 缩略图，点击后在原位播放。
+放到 GitHub Pages 上可以直接播放；在本地双击打开 HTML 时，点击会跳到 YouTube（YouTube 不允许在本地文件里嵌入播放）。
+要换视频，改 HTML 里 `data-yt="视频ID"` 和对应的链接即可。
 
 ## 关于图片
 
