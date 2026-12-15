@@ -5,20 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Multi-Stage Rack-and-Pinion Gripper · Junbo Zhang</title>
 <meta name="description" content="Stacked rack-and-pinion layers with flipped racks give a 65 mm-wide gripper a 132 mm stroke; the hand keeps its width until the opening exceeds it.">
+<link rel="canonical" href="https://zhangjunbox.github.io/projects/rack-gripper/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Junbo Zhang">
+<meta property="og:title" content="Multi-Stage Rack-and-Pinion Gripper · Junbo Zhang">
+<meta property="og:description" content="Stacked rack-and-pinion layers with flipped racks give a 65 mm-wide gripper a 132 mm stroke; the hand keeps its width until the opening exceeds it.">
+<meta property="og:url" content="https://zhangjunbox.github.io/projects/rack-gripper/">
+<meta property="og:image" content="https://zhangjunbox.github.io/assets/img/og/rack-gripper.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/css/site.css">
 </head>
 <body>
 
-<nav class="topnav" aria-label="Site"><div class="inner"><a class="brand" href="../../index.html">Junbo Zhang</a><div class="links"><a href="../../index.html">Home</a><a href="../../publications.html">Publications</a><a href="../../achievements.html">Achievements</a></div></div></nav>
+<nav class="topnav" aria-label="Site"><div class="inner"><a class="brand" href="../../index.html">Junbo Zhang</a><div class="links"><a href="../../index.html">Home</a><a href="../../publications.html">Publications</a></div></div></nav>
 <main class="wrap-narrow">
 <header class="p-head">
-  <div class="kicker">ROBOMECH 2025 · in Japanese</div>
-  <h1>Compact Two-Finger Parallel Gripper with Large Stroke Using Multi-Stage Rack and Pinion</h1><div class="ja-title ja">多段ラック・ピニオンを用いた大ストロークのコンパクトな二指並行グリッパー</div>
-  <p class="authors"><span class="me"><b>Junbo Zhang</b></span>, <span><a href="https://wanweiwei07.github.io/">Weiwei Wan</a></span>, <span>Xinyi Yuan</span>, <span><a href="https://www.roboticmanipulation.org/">Kensuke Harada</a></span></p>
+  <div class="kicker">Under review · 2026</div>
+  <h1>Compact Two-Finger Parallel Gripper with Large Stroke Using Multi-Stage Rack and Pinion</h1>
+  <p class="authors"><span class="me"><b>Junbo Zhang</b></span>, <span><a href="https://wanweiwei07.github.io/">Weiwei Wan</a><sup>*</sup></span>, <span><a href="https://www.roboticmanipulation.org/">Kensuke Harada</a></span></p>
   <div class="affils"><span>Graduate School of Engineering Science, The University of Osaka</span></div>
-  <p class="venue-line">JSME Conference on Robotics and Mechatronics (ROBOMECH 2025), Yamagata, June 2025 · in Japanese <span class="badge award">ROBOMECH Award</span></p>
-  <div class="btns"><a class="btn" href="#video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>Video</a><a class="btn" href="https://newswitch.jp/p/45021"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 9h7M7 13h7M7 16h4" stroke="currentColor" stroke-width="2"/></svg>Press</a><a class="btn ghost" href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5v16h3M16 4h3v16h-3" fill="none" stroke="currentColor" stroke-width="2"/></svg>BibTeX</a></div>
+  <p class="venue-line">Manuscript under review, 2026<br><span class="small">An earlier version was presented in Japanese at ROBOMECH 2025 and received the ROBOMECH Award (Academic Research), JSME Robotics and Mechatronics Division.</span><br><span class="small muted">* Corresponding author</span></p>
+  <div class="btns"><a class="btn" href="#video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>Video</a><a class="btn" href="https://wanweiwei07.github.io/onshape/tmech_compact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10" fill="none" stroke="currentColor" stroke-width="2"/></svg>CAD model</a><a class="btn" href="https://newswitch.jp/p/45021"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 9h7M7 13h7M7 16h4" stroke="currentColor" stroke-width="2"/></svg>Press</a><a class="btn ghost" href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5v16h3M16 4h3v16h-3" fill="none" stroke="currentColor" stroke-width="2"/></svg>BibTeX</a></div>
 </header>
 
 <div class="split wide-left teaser">
@@ -27,7 +37,6 @@
       into a telescoping mechanism, so the fingers move at a multiple of the input speed, and flip the driven rack in each layer, so the racks
       leave the palm in the right order. The hand keeps its width until the opening is larger than the hand itself.
       A two-layer prototype built for the DENSO COBOTTA reaches a 132 mm stroke with a 65 mm hand width.</p>
-    <p class="muted small">Figures and numbers on this page are from the extended version of this work.</p>
   </div>
   <figure class="figure"><img src="img/fig5_prototype.jpg" alt="The prototype gripper and its layers" width="1100" height="791">
     <figcaption>The prototype (a), its basic and two-gear layers (b), linear guides and connecting plate (c.1), and the motor drive (c.2).</figcaption></figure>
@@ -38,9 +47,9 @@
 <section class="p-sec" id="idea">
   <h2>Key Idea</h2>
   <div class="grid2">
-    <figure class="figure"><img src="img/fig2_compactness.jpg" alt="Simple stacking widens the hand" width="900" height="1015" style="max-width:380px">
+    <figure class="figure"><img src="img/fig2_compactness.jpg" alt="Simple stacking widens the hand" width="900" height="1015" style="--mw:380px">
       <figcaption>Simple stacking: the outer rack crosses the palm boundary as soon as the gripper opens, so the hand widens at once.</figcaption></figure>
-    <figure class="figure"><img src="img/fig4_telescoping.jpg" alt="Two-gear units with flipped racks" width="1000" height="1084" style="max-width:400px">
+    <figure class="figure"><img src="img/fig4_telescoping.jpg" alt="Two-gear units with flipped racks" width="1000" height="1084" style="--mw:400px">
       <figcaption>Two-gear units with a flipped rack: the racks start inside the palm (b) and only extend beyond it for large openings (c).</figcaption></figure>
   </div>
   <p>Each stacked layer adds the motion of the one below it, so with <i>i</i> layers the finger moves at (<i>i</i>+1) times the input speed
@@ -52,7 +61,7 @@
 <section class="p-sec" id="results">
   <h2>Evaluation</h2>
   <div class="split">
-    <figure class="figure"><img src="img/fig8_evaluation.jpg" alt="Positioning error and grip force" width="1000" height="959" style="max-width:400px">
+    <figure class="figure"><img src="img/fig8_evaluation.jpg" alt="Positioning error and grip force" width="1000" height="959" style="--mw:400px">
       <figcaption>(a) Measured minus theoretical finger position over the stroke. (b) Peak grip force at five positions.</figcaption></figure>
     <div>
       <p>Tracked by motion capture at 11 positions, the mean absolute positioning error was 0.82 mm while opening and 0.55 mm while closing.
@@ -79,7 +88,7 @@
   </div>
 
   <h3>Microplate handling</h3>
-  <figure class="figure"><img src="img/fig12_demo.jpg" alt="Microplate handling with the gripper" width="1100" height="1072" style="max-width:640px">
+  <figure class="figure"><img src="img/fig12_demo.jpg" alt="Microplate handling with the gripper" width="1100" height="1072" style="--mw:640px">
     <figcaption>(a) Grasping a plate across its longer side with the full stroke. (b) Adjusting its pose. (c) Inserting it through the narrow door of a precision balance at constant hand width.</figcaption></figure>
 </section>
 
@@ -94,35 +103,19 @@
 </figure>
 </section>
 
-<section class="p-sec" id="recognition">
-  <h2>Recognition</h2>
-  <ul class="ilist">
-    <li><span class="badge award">2026</span> <span class="t">ROBOMECH Award (Academic Research)</span>, JSME Robotics and Mechatronics Division,
-      for this presentation at ROBOMECH 2025.</li>
-    <li><span class="badge patent">Patent</span> <span class="t">Japanese Patent No. 7791600</span> · 多階層ラックギアで展開・駆動するロボットハンド
-      (W. Wan, K. Harada, J. Zhang), registered Dec. 16, 2025.</li>
-    <li><span class="badge press">Press</span> <a href="https://newswitch.jp/p/45021">物流現場に提案へ…阪大が開発、小さい拳の指3倍伸長したロボハンドの機能</a> · Nikkan Kogyo Shimbun, March 2025 (Japanese)</li>
-  </ul>
+<section class="p-sec" id="robomech">
+  <h2>Earlier Version</h2>
+  <p class="cite-line">張 竣博, 万 偉偉, 袁 欣怡, 原田 研介, 「多段ラック・ピニオンを用いた大ストロークのコンパクトな二指並行グリッパー」,
+    ロボティクス・メカトロニクス講演会 2025 (ROBOMECH 2025), Yamagata, June 2025 (in Japanese).
+    ROBOMECH Award (Academic Research), JSME Robotics and Mechatronics Division, 2026.</p>
+  <p class="cite-line">Japanese Patent No. 7791600, 多階層ラックギアで展開・駆動するロボットハンド (W. Wan, K. Harada, J. Zhang), registered Dec. 16, 2025.</p>
+  <p class="cite-line">Press: <a href="https://newswitch.jp/p/45021">物流現場に提案へ…阪大が開発、小さい拳の指3倍伸長したロボハンドの機能</a>, Nikkan Kogyo Shimbun, Mar. 2025 (in Japanese).</p>
 </section>
 
-<section class="p-sec" id="paper">
-  <h2>Paper</h2>
-  <div class="papercard nothumb">
-    
-    <div>
-      <p class="ptitle">Compact Two-Finger Parallel Gripper with Large Stroke Using Multi-Stage Rack and Pinion</p>
-      <p><span class="me"><b>Junbo Zhang</b></span>, <span>Weiwei Wan</span>, <span>Xinyi Yuan</span>, <span>Kensuke Harada</span></p>
-      <p class="muted">JSME Conference on Robotics and Mechatronics (ROBOMECH 2025), Yamagata, June 2025 · in Japanese</p>
-      <p><a href="https://www.youtube.com/watch?v=tPv1S8uHi-o">[Video]</a> <a href="https://newswitch.jp/p/45021">[Press]</a> <a href="#bibtex">[BibTeX]</a></p>
-    </div>
-  </div>
-</section>
 <section class="p-sec" id="bibtex">
-  <h2>BibTeX</h2>
+  <h2>BibTeX (ROBOMECH 2025 version)</h2>
   <div class="bibtex"><button type="button" class="copy-btn" data-copy="bib-rack-gripper">Copy</button><pre id="bib-rack-gripper">@inproceedings{zhang2025rack,
-  title     = {多段ラック・ピニオンを用いた大ストロークのコンパクトな二指並行グリッパー
-               (Compact Two-Finger Parallel Gripper with Large Stroke
-               Using Multi-Stage Rack and Pinion)},
+  title     = {多段ラック・ピニオンを用いた大ストロークのコンパクトな二指並行グリッパー},
   author    = {Zhang, Junbo and Wan, Weiwei and Yuan, Xinyi and Harada, Kensuke},
   booktitle = {Proceedings of the JSME Conference on Robotics and Mechatronics (ROBOMECH)},
   year      = {2025},

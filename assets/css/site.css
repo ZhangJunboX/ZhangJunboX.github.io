@@ -11,15 +11,13 @@
   --line-2: #d3d9de;
   --bg: #ffffff;
   --bg-soft: #f5f7f8;
-  --accent: #0d6b63;          /* teal, as on the reference homepage */
+  --accent: #0d6b63;
   --accent-ink: #0a524c;
   --accent-soft: #e6f2f0;
   --blue: #2f55a4;            /* matches the CAD colours in the figures */
   --orange: #e5862b;
   --award: #9a5b12;
   --award-soft: #fbf2e3;
-  --todo: #a24b00;
-  --todo-soft: #fff4e0;
   --radius: 10px;
   --shadow: 0 1px 2px rgba(20, 30, 40, .06), 0 4px 14px rgba(20, 30, 40, .05);
   --sans: "Source Sans 3", "Source Sans Pro", -apple-system, "Segoe UI", "Helvetica Neue", Arial,
@@ -51,24 +49,6 @@ small, .small { font-size: .86em; }
 .wrap-narrow { max-width: 900px; margin: 0 auto; padding: 0 24px; }
 .ja { font-feature-settings: "palt"; }
 
-/* Placeholder text the owner still has to fill in */
-.todo {
-  background: var(--todo-soft);
-  color: var(--todo);
-  border: 1px dashed #e2a55a;
-  border-radius: 4px;
-  padding: 0 .3em;
-  font-size: .95em;
-}
-.todo-block {
-  background: var(--todo-soft);
-  border: 1px dashed #e2a55a;
-  color: #6b3a00;
-  border-radius: var(--radius);
-  padding: 14px 16px;
-  margin: 16px 0;
-  font-size: .95em;
-}
 
 /* ---------------------------------------------------------------- nav --- */
 .topnav {
@@ -106,7 +86,6 @@ small, .small { font-size: .86em; }
   background: var(--bg-soft); border: 1px solid var(--line);
 }
 .hero .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.hero .photo-note { font-size: .78rem; color: var(--todo); text-align: center; margin-top: 6px; }
 .hero h1 { font-size: 2.35rem; font-weight: 700; letter-spacing: -.01em; }
 .hero h1 .cjk { font-size: .62em; font-weight: 500; color: var(--muted); margin-left: .35em; letter-spacing: .05em; }
 .hero .role { font-size: 1.12rem; color: var(--ink-2); margin: 6px 0 2px; }
@@ -119,7 +98,6 @@ small, .small { font-size: .86em; }
 }
 .linkrow a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 .linkrow svg { width: 15px; height: 15px; flex: none; }
-.linkrow .lk.todo-pill { border-style: dashed; border-color: #e2a55a; color: var(--todo); background: var(--todo-soft); }
 .hero .bio p { color: var(--ink-2); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 4px; }
 .chip {
@@ -267,8 +245,8 @@ small, .small { font-size: .86em; }
 .figure.framed img, .figure.framed > svg { border: 1px solid var(--line); background: #fff; }
 .figure figcaption { font-size: .9rem; color: var(--muted); margin-top: 8px; line-height: 1.5; }
 .figure figcaption b { color: var(--ink-2); }
-.fig-sm img { max-width: 640px; }
-.fig-md img { max-width: 760px; }
+.fig-sm img { max-width: min(100%, 640px); }
+.fig-md img { max-width: min(100%, 760px); }
 
 .tldr {
   font-size: 1.07rem; color: var(--ink-2); border-left: 3px solid var(--accent);
@@ -381,7 +359,6 @@ table caption { caption-side: bottom; font-size: .85rem; color: var(--muted); pa
 .side-links svg { width: 15px; height: 15px; color: var(--muted); flex: none; }
 .side-links a { color: var(--ink-2); }
 .side-links a:hover { color: var(--accent); }
-a.todo-link, .side-links a.todo-link { color: var(--todo); border-bottom: 1px dashed #e2a55a; }
 
 .main { padding: 26px 0 10px; }
 .page-h { font-size: 1.75rem; font-weight: 700; margin: 10px 0 2px; }
@@ -516,3 +493,23 @@ a.todo-link, .side-links a.todo-link { color: var(--todo); border-bottom: 1px da
 .rel .yt-wrap figcaption { text-align: left; }
 .pcard:hover { transform: none; }
 @media (max-width: 560px) { .facts { grid-template-columns: minmax(0, 1fr); gap: 2px; } .facts dd { margin-bottom: 8px; } }
+
+/* ---- Widths: inline --mw caps an image without breaking max-width:100% on phones ---- */
+img[style*="--mw"] { max-width: min(100%, var(--mw)); }
+.figure, .table-wrap, .bibtex, pre { max-width: 100%; }
+.table-wrap { overflow-x: auto; }
+.bibtex pre { overflow-x: auto; }
+
+/* ---- Narrower sidebar, smaller photo ---- */
+.layout { grid-template-columns: 180px minmax(0, 1fr); gap: 48px; }
+.side { font-size: .88rem; }
+.side-photo { max-width: 150px; }
+.side-name { font-size: 1.2rem; margin-top: 12px; }
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- One-line related papers and plain citation lines ---- */
+.rel-list { list-style: none; margin: 0; padding: 0; }
+.rel-list li { padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: .93rem; color: var(--ink-2); line-height: 1.55; }
+.rel-list li:last-child { border-bottom: 0; }
+.rel-list .muted { display: block; font-size: .88rem; }
+.cite-line { font-size: .93rem; color: var(--ink-2); margin: 0 0 8px; }
