@@ -5,7 +5,7 @@
 ## 目录
 
 ```
-index.html            首页：左侧栏（照片、姓名、联系方式），右侧依次是简介、教育经历、三个研究方向
+index.html            首页：左侧栏（照片、姓名、联系方式），右侧依次是简介、教育经历、三个研究方向，最下面一小段日语介绍
 projects.html         Research：按三个研究方向列出全部一作论文，每篇配图
 publications.html     完整论文列表：期刊 / 国际会议 / 国内会议 / 准备中 / 合著 / 专利
 achievements.html     Achievements：动态、奖项、专利、媒体报道
@@ -19,13 +19,11 @@ projects/<名字>/       每篇论文一页（参照 GelSight cable 页面，内
 assets/css/site.css   全站样式
 assets/js/site.js     BibTeX 一键复制、邮箱链接
 assets/img/photo.jpg  头像
-assets/cv/CV_Zhang_Junbo_ja.pdf   日文简历 PDF（首页“教育经历”右下角的链接）
-_source/cv-ja.html    日文简历的源文件，用来生成上面的 PDF；不作为网页公开
 ```
 
 ## 还需要补充的地方
 
-只剩一处：**北航的学院和专业**。首页 `index.html` 里搜索 `[School, Major]`；日文简历在 `_source/cv-ja.html` 里搜索 `[学院・専攻]`。改完简历后，在浏览器里打开 `_source/cv-ja.html`，“打印 → 另存为 PDF”（A4，勾选背景图形），覆盖 `assets/cv/CV_Zhang_Junbo_ja.pdf`。
+只剩一处：**北航的学院和专业**，在 `index.html` 里搜索 `[School, Major]` 并替换。
 
 ## 视频
 

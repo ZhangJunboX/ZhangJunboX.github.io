@@ -450,3 +450,7 @@ a.todo-link, .side-links a.todo-link { color: var(--todo); border-bottom: 1px da
 .vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
 .vgrid .yt-wrap { margin: 0; max-width: none; }
 .vgrid .yt-wrap figcaption { text-align: left; }
+
+/* Short Japanese note at the bottom of the homepage */
+.ja-note > h2 { font-size: 1rem; color: var(--muted); font-weight: 600; }
+.ja-note p { font-size: .88rem; line-height: 1.75; color: var(--ink-2); font-family: "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", var(--sans); }
