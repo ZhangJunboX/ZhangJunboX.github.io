@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robotic Pipetting with a Manual Pipette · Junbo Zhang</title>
+<meta name="description" content="A collaborative robot uses an ordinary manual pipette. A modified parallel gripper holds and presses it, and two small wrist cameras with a learned classifier align the pipette with its tips without calibration.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d6b63'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EJZ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Site"><div class="inner"><a class="brand" href="../../index.html">Junbo Zhang</a><div class="links"><a href="../../index.html">Home</a><a href="../../projects.html" class="active">Research</a><a href="../../publications.html">Publications</a><a href="../../achievements.html">Achievements</a></div></div></nav>
+<main class="wrap-narrow">
+<header class="p-head">
+  <div class="kicker">IEEE T-ASE · 2024</div>
+  <h1>Integrating a Pipette Into a Robot Manipulator With Uncalibrated Vision and TCP for Liquid Handling</h1>
+  <p class="authors"><span class="me"><b>Junbo Zhang</b><sup>1</sup></span>, <span><a href="https://wanweiwei07.github.io/">Weiwei Wan</a><sup>1*</sup></span>, <span>Nobuyuki Tanaka<sup>3</sup></span>, <span>Miki Fujita<sup>2</sup></span>, <span>Koichi Takahashi<sup>3</sup></span>, <span><a href="https://www.roboticmanipulation.org/">Kensuke Harada</a><sup>1</sup></span></p>
+  <div class="affils"><span><sup>1</sup>Graduate School of Engineering Science, The University of Osaka</span><span><sup>2</sup>RIKEN Center for Sustainable Resource Science</span><span><sup>3</sup>RIKEN Center for Biosystems Dynamics Research</span></div>
+  <p class="venue-line"><i>IEEE Transactions on Automation Science and Engineering</i> (T-ASE), vol. 21, no. 4, pp. 5503–5522, 2024<br><span class="small muted">* Corresponding author</span></p>
+  <div class="btns"><a class="btn" href="https://doi.org/10.1109/TASE.2023.3312657"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v14H6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 2v6h6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Paper</a><a class="btn" href="https://arxiv.org/abs/2207.01214"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 9v11h14V9M10 13h4" fill="none" stroke="currentColor" stroke-width="2"/></svg>arXiv</a><a class="btn" href="https://www.youtube.com/watch?v=QU8uzNsG83I"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>Video</a><a class="btn" href="https://csrs.riken.jp/en/topics/press/press20231225.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 9h7M7 13h7M7 16h4" stroke="currentColor" stroke-width="2"/></svg>Press</a><a class="btn ghost" href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5v16h3M16 4h3v16h-3" fill="none" stroke="currentColor" stroke-width="2"/></svg>BibTeX</a></div>
+</header>
+
+<div class="split wide-left teaser">
+  <div>
+    <p class="tldr"><b>In short.</b> A 6-DoF collaborative robot (DENSO COBOTTA) uses the same single-channel manual pipette a scientist uses.
+      Its own parallel gripper, refitted with 3D-printed parts, holds the pipette and presses its buttons. Direct teaching tells the robot where the labware is,
+      and two small wrist cameras with a learned classifier take care of the last millimetre before a tip goes on.
+      Neither the cameras nor the tool centre point (TCP) need calibration.</p>
+    <p class="muted small">The figures and numbers on this page are from the arXiv preprint (2207.01214); see the journal version for final values.</p>
+  </div>
+  <figure class="figure"><img src="img/fig1_teaser.jpg" alt="A scientist and the robot doing the same pipetting task" width="900" height="1137" style="max-width:400px">
+    <figcaption>(a) Pipetting by hand. (b) Putting on a tip needs precise positioning. (c) The robot doing the same task.</figcaption></figure>
+</div>
+
+<div class="stats" role="list"><div class="stat" role="listitem"><div class="v">91</div><div class="k">offset classes around the tip, 416 images each</div></div><div class="stat" role="listitem"><div class="v">&lt;1.0<span class='u'>mm</span></div><div class="k">in-plane prediction error with ViT, over 3,000 random offsets</div></div><div class="stat" role="listitem"><div class="v">100<span class='u'>%</span></div><div class="k">tip attachment with both cameras (ResNet50 and ViT)</div></div><div class="stat" role="listitem"><div class="v">0.87</div><div class="k">average correction steps before attaching a tip (ViT)</div></div></div>
+
+<section class="p-sec" id="method">
+  <h2>How It Works</h2>
+  <h3>1 · A stock gripper that holds and presses a manual pipette</h3>
+  <p>The COBOTTA’s own rack-and-pinion gripper is kept; only 3D-printed parts are added. A holding case, shaped from a scan of the pipette, clamps the pipette
+    and carries two cameras. The straight fingers become L-shaped pressers: opening the gripper lets the long presser push the plunger, and closing it brings the
+    short presser onto the tip-ejector button. The first half of the stroke aspirates and dispenses; closing fully drops the tip.</p>
+  <div class="grid2">
+    <figure class="figure"><img src="img/fig3_endeffector.jpg" alt="Gripper modification" width="1400" height="893">
+      <figcaption>The stock gripper, its inner mechanism, the L-shaped pressers, and the holding case with two cameras.</figcaption></figure>
+    <figure class="figure"><img src="img/fig4_pressers.jpg" alt="Pressers on the pipette buttons" width="1000" height="963" style="max-width:340px">
+      <figcaption>Opening and closing the gripper presses the plunger (aspirate / dispense) or the ejector (dispose).</figcaption></figure>
+  </div>
+
+  <h3>2 · Labware found by hand, motion found by the planner</h3>
+  <p>Racks and plates can sit anywhere. A person drags the arm to a few tips along the long edge of the rack, and every tip and well position follows from that pose,
+    with no depth camera to calibrate. If a goal pose cannot be reached, the planner turns the pipette about its own axis, which the task leaves free,
+    until it finds a collision-free inverse-kinematics solution. It then plans with RRT-Connect, shortens the path and times it with TOPPRA.</p>
+  <div class="grid2">
+    <figure class="figure"><img src="img/fig5_teaching.jpg" alt="Direct teaching of the rack pose" width="1000" height="974">
+      <figcaption>Recording a randomly placed rack by guiding the arm to its edge tips; the result in simulation (d).</figcaption></figure>
+    <figure class="figure"><img src="img/fig7_planning.jpg" alt="Planned motion through intermediate goals" width="1000" height="1086">
+      <figcaption>Planned motion through the goals: start, tip, aspiration, dispensing and disposal.</figcaption></figure>
+  </div>
+
+  <h3>3 · The last millimetre, fixed by two cameras</h3>
+  <p>The cobot is too imprecise, and the contact forces too small, to push the shaft into a tip blindly. Alignment is turned into classification instead.
+    The shaft visits 91 offsets on concentric hexagons around the tip, spaced so that the remaining error after one correction stays within the tip’s 0.5 mm tolerance.
+    Crops from both cameras are merged into one small image per offset. Rotating the rack, instead of calibrating the shaft tip, adds orientation variety,
+    and partly emptied racks are covered too, giving 416 images per class.</p>
+  <div class="grid2">
+    <figure class="figure"><img src="img/fig9_spiral_data.jpg" alt="Collecting training images along the spiral" width="1000" height="1034">
+      <figcaption>Moving the shaft along the spiral (a), the two camera views (b), and the merged crops used for training (c).</figcaption></figure>
+    <figure class="figure"><img src="img/fig10_spiral.jpg" alt="Spiral of offset classes" width="1309" height="1052">
+      <figcaption>The 91 offset classes (a). A deviated position is classified to the nearest node and moved by that node’s offset (b.1); the worst-case residual (b.2).</figcaption></figure>
+  </div>
+</section>
+
+<section class="p-sec" id="results">
+  <h2>Results</h2>
+  <div class="split">
+    <figure class="figure"><img src="img/fig15_results.jpg" alt="Prediction errors of four classifiers" width="857" height="1038" style="max-width:360px">
+      <figcaption>Prediction error of four classifiers over 3,000 random offsets (mm). ViT is the tightest.</figcaption></figure>
+    <div>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Classifier (both cameras)</th><th>Attach success</th><th>Avg. steps</th></tr></thead>
+          <tbody>
+            <tr><td>AE + KNN</td><td>96.9 %</td><td>1.52</td></tr>
+            <tr><td>AE + SVM</td><td>92.7 %</td><td>1.19</td></tr>
+            <tr class="best"><td>ResNet50</td><td>100.0 %</td><td>0.88</td></tr>
+            <tr class="best"><td>ViT</td><td>100.0 %</td><td>0.87</td></tr>
+          </tbody>
+          <caption>Physical tip attachment with the rack near the centre of the base.</caption>
+        </table>
+      </div>
+      <p>Tips are loose and slightly deformable, so attachment tolerates some error: ResNet50 and ViT both reached 100 % with two cameras.
+        With one camera the predictions lean towards that camera’s side and need more correction steps.</p>
+    </div>
+  </div>
+
+  <h3>Working next to RIKEN’s plant-phenotyping system</h3>
+  <figure class="figure"><img src="img/fig18_ripps.jpg" alt="The robot dispensing chemicals to plant pots in RIPPS" width="1400" height="764">
+    <figcaption>The robot installed beside RIPPS. After the phenotyping cameras observe a pot, the robot attaches a tip and doses the plant.</figcaption></figure>
+  <p>According to RIKEN’s report, the setup was checked on 96 <i>Arabidopsis</i> plants with six protocol patterns and three reagents,
+    dispensing onto either the largest leaf or the centre of each plant.</p>
+</section>
+
+<section class="p-sec" id="video">
+  <h2>Video</h2>
+  <div class="vcard"><a class="play" href="https://www.youtube.com/watch?v=QU8uzNsG83I" aria-label="Watch video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg></a><div><b>Robotic pipetting with a manual pipette</b><div class="muted small">System overview and experiments</div><a class="small" href="https://www.youtube.com/watch?v=QU8uzNsG83I">Watch on YouTube →</a></div></div>
+</section>
+
+<section class="p-sec" id="press">
+  <h2>Press</h2>
+  <ul class="ilist"><li><a class="t" href="https://csrs.riken.jp/en/topics/press/press20231225.html">An automatic experiment robot that looks around, thinks and moves its hand</a><div class="m">RIKEN CSRS (English) · Dec. 25, 2023</div></li><li><a class="t" href="https://www.riken.jp/press/2023/20231225_1/index.html">周りを見て考えて手を動かす自動実験ロボ</a><div class="m">RIKEN press release (Japanese) · Dec. 25, 2023</div></li><li><a class="t" href="https://sj.jst.go.jp/news/202402/n0229-02k.html">News report on the RIKEN–Osaka University autonomous experiment robot</a><div class="m">JST Science Japan · Feb. 29, 2024</div></li><li><a class="t" href="https://www.watch.impress.co.jp/docs/news/1557790.html">AIで動く自動実験ロボット。成長する植物に合わせ自分で考え対応</a><div class="m">Impress Watch (Japanese) · Dec. 27, 2023</div></li></ul>
+</section>
+
+<section class="p-sec" id="paper">
+  <h2>Paper</h2>
+  <div class="papercard">
+    <div class="pthumb"><img src="img/paper_p1.jpg" alt="Paper preview"></div>
+    <div>
+      <p class="ptitle">Integrating a Pipette Into a Robot Manipulator With Uncalibrated Vision and TCP for Liquid Handling</p>
+      <p><span class="me"><b>Junbo Zhang</b></span>, <span>Weiwei Wan<sup>*</sup></span>, <span>Nobuyuki Tanaka</span>, <span>Miki Fujita</span>, <span>Koichi Takahashi</span>, <span>Kensuke Harada</span></p>
+      <p class="muted"><i>IEEE Transactions on Automation Science and Engineering</i> (T-ASE), vol. 21, no. 4, pp. 5503–5522, 2024</p>
+      <p><a href="https://doi.org/10.1109/TASE.2023.3312657">[Paper]</a> <a href="https://arxiv.org/abs/2207.01214">[arXiv]</a> <a href="https://www.youtube.com/watch?v=QU8uzNsG83I">[Video]</a> <a href="https://csrs.riken.jp/en/topics/press/press20231225.html">[Press]</a> <a href="#bibtex">[BibTeX]</a></p>
+    </div>
+  </div>
+</section>
+<section class="p-sec" id="bibtex">
+  <h2>BibTeX</h2>
+  <div class="bibtex"><button type="button" class="copy-btn" data-copy="bib-pipette-tase">Copy</button><pre id="bib-pipette-tase">@article{zhang2024pipette,
+  title   = {Integrating a Pipette Into a Robot Manipulator With Uncalibrated
+             Vision and TCP for Liquid Handling},
+  author  = {Zhang, Junbo and Wan, Weiwei and Tanaka, Nobuyuki and Fujita, Miki
+             and Takahashi, Koichi and Harada, Kensuke},
+  journal = {IEEE Transactions on Automation Science and Engineering},
+  volume  = {21},
+  number  = {4},
+  pages   = {5503--5522},
+  year    = {2024},
+  doi     = {10.1109/TASE.2023.3312657}
+}</pre></div>
+</section>
+<div class="pnav"><a href="../leaf-stimulation/index.html"><span class="lbl">← Newer</span>Chemical Stimulation of Single-Leaf Samples</a><a href="../pipette-calibration/index.html" style="text-align:right"><span class="lbl">Older →</span>Autonomous Pipette Calibration</a></div>
+<p class="small" style="margin-top:26px"><a href="../../index.html">← Back to homepage</a> · <a href="../../projects.html">All projects</a></p>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2026 Junbo Zhang · Harada Lab, Graduate School of Engineering Science, The University of Osaka</p>
+    <p>Last updated December 2026</p>
+  </div>
+</footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

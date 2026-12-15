@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Stage Rack-and-Pinion Gripper · Junbo Zhang</title>
+<meta name="description" content="Stacked rack-and-pinion stages keep the hand as narrow as its palm for small openings and telescope out to about three times the palm width for large objects.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d6b63'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EJZ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Site"><div class="inner"><a class="brand" href="../../index.html">Junbo Zhang</a><div class="links"><a href="../../index.html">Home</a><a href="../../projects.html" class="active">Research</a><a href="../../publications.html">Publications</a><a href="../../achievements.html">Achievements</a></div></div></nav>
+<main class="wrap-narrow">
+<header class="p-head">
+  <div class="kicker">ROBOMECH 2025 · in Japanese</div>
+  <h1>Compact Two-Finger Parallel Gripper with Large Stroke Using Multi-Stage Rack and Pinion</h1><div class="ja-title ja">多段ラック・ピニオンを用いた大ストロークのコンパクトな二指並行グリッパー</div>
+  <p class="authors"><span class="me"><b>Junbo Zhang</b></span>, <span><a href="https://wanweiwei07.github.io/">Weiwei Wan</a></span>, <span>Xinyi Yuan</span>, <span><a href="https://www.roboticmanipulation.org/">Kensuke Harada</a></span></p>
+  <div class="affils"><span>Graduate School of Engineering Science, The University of Osaka</span></div>
+  <p class="venue-line">JSME Conference on Robotics and Mechatronics (ROBOMECH 2025), Yamagata, June 2025 · in Japanese <span class="badge award">ROBOMECH Award</span></p>
+  <div class="btns"><a class="btn" href="https://newswitch.jp/p/45021"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 9h7M7 13h7M7 16h4" stroke="currentColor" stroke-width="2"/></svg>Press</a><a class="btn ghost" href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5v16h3M16 4h3v16h-3" fill="none" stroke="currentColor" stroke-width="2"/></svg>BibTeX</a></div>
+</header>
+
+<figure class="figure teaser framed">
+  <img src="img/concept.svg" alt="Schematic of the gripper at small and large opening" width="1100" height="420">
+  <figcaption>Schematic only, not to scale, and not the exact kinematics. Left: for small openings the hand is no wider than its palm.
+    Right: for large openings the stacked rack stages telescope out.</figcaption>
+</figure>
+
+<p class="tldr"><b>In short.</b> A rack-and-pinion parallel gripper usually needs a palm as wide as its stroke. We stack several rack-and-pinion stages
+  so that each stage adds travel, and reverse how gears and racks are coupled so the stages cancel out inside the palm.
+  The hand can therefore work inside a box with a palm-sized body, then open wide to pick up the whole box.</p>
+
+<div class="stats" role="list"><div class="stat" role="listitem"><div class="v">3<span class='u'>stages</span></div><div class="k">finger travel ×3, grip force ÷3 in the three-stage prototype</div></div><div class="stat" role="listitem"><div class="v">≈3<span class='u'>× W</span></div><div class="k">maximum opening, relative to the palm width W</div></div><div class="stat" role="listitem"><div class="v">1<span class='u'>× W</span></div><div class="k">openings up to this size do not widen the hand</div></div><div class="stat" role="listitem"><div class="v">JP 7791600</div><div class="k">granted Japanese patent on the mechanism</div></div></div>
+<p class="small muted">Figures as reported by Nikkan Kogyo Shimbun (Newswitch), March 2025.</p>
+
+<section class="p-sec" id="idea">
+  <h2>Key Idea</h2>
+  <div class="grid2">
+    <div class="callout"><b>Stack the stages.</b> Each additional rack-and-pinion stage multiplies the finger travel produced by the motor,
+      trading grip force for stroke. More stages give a longer stroke; around three times is the practical sweet spot, and four to five is the expected limit.</div>
+    <div class="callout"><b>Cancel the growth.</b> Simply chaining racks would make the palm grow with the opening.
+      Reversing the direction in which gears and racks are connected cancels that motion, so the hand keeps its palm width until the fingers pass it.</div>
+  </div>
+  <h3>Where it helps</h3>
+  <p>One hand can pack items into a box while staying small, then spread its fingers to lift the box. Work inside boxes or machines that would
+    otherwise need a separate narrow hand, or a second arm, is the target, for example in logistics, manufacturing lines and fixtures.</p>
+</section>
+
+<section class="p-sec" id="recognition">
+  <h2>Recognition</h2>
+  <ul class="ilist">
+    <li><span class="badge award">2026</span> <span class="t">ROBOMECH Award (Academic Research)</span>, JSME Robotics and Mechatronics Division,
+      for this presentation at ROBOMECH 2025.</li>
+    <li><span class="badge patent">Patent</span> <span class="t">Japanese Patent No. 7791600</span> · 多階層ラックギアで展開・駆動するロボットハンド
+      (W. Wan, K. Harada, J. Zhang), registered Dec. 16, 2025.</li>
+    <li><span class="badge press">Press</span> <a href="https://newswitch.jp/p/45021">物流現場に提案へ…阪大が開発、小さい拳の指3倍伸長したロボハンドの機能</a> · Nikkan Kogyo Shimbun, March 2025 (Japanese)</li>
+  </ul>
+</section>
+
+<section class="p-sec" id="paper">
+  <h2>Paper</h2>
+  <div class="papercard nothumb">
+    
+    <div>
+      <p class="ptitle">Compact Two-Finger Parallel Gripper with Large Stroke Using Multi-Stage Rack and Pinion</p>
+      <p><span class="me"><b>Junbo Zhang</b></span>, <span>Weiwei Wan</span>, <span>Xinyi Yuan</span>, <span>Kensuke Harada</span></p>
+      <p class="muted">JSME Conference on Robotics and Mechatronics (ROBOMECH 2025), Yamagata, June 2025 · in Japanese</p>
+      <p><a href="https://newswitch.jp/p/45021">[Press]</a> <a href="#bibtex">[BibTeX]</a></p>
+    </div>
+  </div>
+</section>
+<section class="p-sec" id="bibtex">
+  <h2>BibTeX</h2>
+  <div class="bibtex"><button type="button" class="copy-btn" data-copy="bib-rack-gripper">Copy</button><pre id="bib-rack-gripper">@inproceedings{zhang2025rack,
+  title     = {多段ラック・ピニオンを用いた大ストロークのコンパクトな二指並行グリッパー
+               (Compact Two-Finger Parallel Gripper with Large Stroke
+               Using Multi-Stage Rack and Pinion)},
+  author    = {Zhang, Junbo and Wan, Weiwei and Yuan, Xinyi and Harada, Kensuke},
+  booktitle = {Proceedings of the JSME Conference on Robotics and Mechatronics (ROBOMECH)},
+  year      = {2025},
+  note      = {In Japanese}
+}</pre></div>
+</section>
+<div class="pnav"><a href="../capper/index.html"><span class="lbl">← Newer</span>Single-Servo Microtube Capper</a><a href="../leaf-stimulation/index.html" style="text-align:right"><span class="lbl">Older →</span>Chemical Stimulation of Single-Leaf Samples</a></div>
+<p class="small" style="margin-top:26px"><a href="../../index.html">← Back to homepage</a> · <a href="../../projects.html">All projects</a></p>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2026 Junbo Zhang · Harada Lab, Graduate School of Engineering Science, The University of Osaka</p>
+    <p>Last updated December 2026</p>
+  </div>
+</footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

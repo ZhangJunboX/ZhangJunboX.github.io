@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autonomous Pipette Calibration · Junbo Zhang</title>
+<meta name="description" content="The robot checks its own pipetting. It dispenses onto a precision balance and reads the balance&#x27;s display with its camera, because lab instruments are rarely connected to the robot.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d6b63'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EJZ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Site"><div class="inner"><a class="brand" href="../../index.html">Junbo Zhang</a><div class="links"><a href="../../index.html">Home</a><a href="../../projects.html" class="active">Research</a><a href="../../publications.html">Publications</a><a href="../../achievements.html">Achievements</a></div></div></nav>
+<main class="wrap-narrow">
+<header class="p-head">
+  <div class="kicker">ROBOMECH 2023 · in Japanese</div>
+  <h1>Autonomous Pipette Calibration Using a Robot and a Precision Balance</h1><div class="ja-title ja">ロボットと精密天秤を用いたピペットの自律校正</div><div class="muted small">English translation of the Japanese title</div>
+  <p class="authors"><span class="me"><b>Junbo Zhang</b><sup>1</sup></span>, <span><a href="https://wanweiwei07.github.io/">Weiwei Wan</a><sup>1</sup></span>, <span>Nobuyuki Tanaka<sup>3</sup></span>, <span>Miki Fujita<sup>2</sup></span>, <span>Koichi Takahashi<sup>3</sup></span>, <span><a href="https://www.roboticmanipulation.org/">Kensuke Harada</a><sup>1</sup></span></p>
+  <div class="affils"><span><sup>1</sup>Graduate School of Engineering Science, The University of Osaka</span><span><sup>2</sup>RIKEN Center for Sustainable Resource Science</span><span><sup>3</sup>RIKEN Center for Biosystems Dynamics Research</span></div>
+  <p class="venue-line">JSME Conference on Robotics and Mechatronics (ROBOMECH 2023), 2A1-B17 · in Japanese</p>
+  <div class="btns"><a class="btn" href="https://doi.org/10.1299/jsmermd.2023.2A1-B17"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v14H6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 2v6h6" fill="none" stroke="currentColor" stroke-width="2"/></svg>J-STAGE</a><a class="btn ghost" href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5v16h3M16 4h3v16h-3" fill="none" stroke="currentColor" stroke-width="2"/></svg>BibTeX</a></div>
+</header>
+
+<figure class="figure teaser framed">
+  <img src="img/loop.svg" alt="Calibration loop" width="1000" height="470">
+  <figcaption>The calibration loop. Schematic drawn for this page.</figcaption>
+</figure>
+
+<p class="tldr"><b>In short.</b> A pipette has to be checked before its volumes can be trusted. In a typical biology lab the robot and the instruments are not connected,
+  so we let the robot do the check the way a person would: it dispenses onto a precision microbalance and reads the balance’s display with its own camera.</p>
+
+<section class="p-sec" id="method">
+  <h2>Approach</h2>
+  <ol class="steps">
+    <li><b>An end-effector that sees and pipettes.</b> A commercially available pipette and a vision system are mounted on the collaborative robot’s hand.</li>
+    <li><b>Motion from the 3-D scene.</b> The robot’s trajectory is planned automatically from 3-D information about the bench.</li>
+    <li><b>Reading an unconnected instrument.</b> The camera reads the microbalance display, so the weighed mass can be compared with the target volume.</li>
+  </ol>
+</section>
+
+<section class="p-sec" id="related">
+  <h2>Related Work</h2>
+  <div class="cards">
+    <article class="pcard"><a class="thumb" href="../pipette-tase/index.html"><img src="../pipette-tase/img/thumb.jpg" alt=""></a>
+      <div class="body"><div class="venue">IEEE T-ASE · 2024</div><a class="title" href="../pipette-tase/index.html">Integrating a Pipette Into a Robot Manipulator With Uncalibrated Vision and TCP for Liquid Handling</a></div></article>
+  </div>
+</section>
+
+<section class="p-sec" id="paper">
+  <h2>Paper</h2>
+  <div class="papercard nothumb">
+    
+    <div>
+      <p class="ptitle">Autonomous Pipette Calibration Using a Robot and a Precision Balance</p>
+      <p><span class="me"><b>Junbo Zhang</b></span>, <span>Weiwei Wan</span>, <span>Nobuyuki Tanaka</span>, <span>Miki Fujita</span>, <span>Koichi Takahashi</span>, <span>Kensuke Harada</span></p>
+      <p class="muted">JSME Conference on Robotics and Mechatronics (ROBOMECH 2023), 2A1-B17 · in Japanese</p>
+      <p><a href="https://doi.org/10.1299/jsmermd.2023.2A1-B17">[J-STAGE]</a> <a href="#bibtex">[BibTeX]</a></p>
+    </div>
+  </div>
+</section>
+<section class="p-sec" id="bibtex">
+  <h2>BibTeX</h2>
+  <div class="bibtex"><button type="button" class="copy-btn" data-copy="bib-pipette-calibration">Copy</button><pre id="bib-pipette-calibration">@inproceedings{zhang2023calibration,
+  title     = {ロボットと精密天秤を用いたピペットの自律校正
+               (Autonomous Pipette Calibration Using a Robot and a Precision Balance)},
+  author    = {Zhang, Junbo and Wan, Weiwei and Tanaka, Nobuyuki and Fujita, Miki
+               and Takahashi, Koichi and Harada, Kensuke},
+  booktitle = {Proceedings of the JSME Conference on Robotics and Mechatronics (ROBOMECH)},
+  pages     = {2A1-B17},
+  year      = {2023},
+  doi       = {10.1299/jsmermd.2023.2A1-B17},
+  note      = {In Japanese}
+}</pre></div>
+</section>
+<div class="pnav"><a href="../pipette-tase/index.html"><span class="lbl">← Newer</span>Robotic Pipetting with a Manual Pipette</a><a href="../pipette-spiral/index.html" style="text-align:right"><span class="lbl">Older →</span>Spiral Classifier for Tip Attachment</a></div>
+<p class="small" style="margin-top:26px"><a href="../../index.html">← Back to homepage</a> · <a href="../../projects.html">All projects</a></p>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2026 Junbo Zhang · Harada Lab, Graduate School of Engineering Science, The University of Osaka</p>
+    <p>Last updated December 2026</p>
+  </div>
+</footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

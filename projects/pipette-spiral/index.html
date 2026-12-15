@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spiral Classifier for Tip Attachment · Junbo Zhang</title>
+<meta name="description" content="Lining up the pipette shaft with a tip is treated as image classification over a spiral of known offsets, so the predicted class directly gives the correction move.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d6b63'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EJZ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Site"><div class="inner"><a class="brand" href="../../index.html">Junbo Zhang</a><div class="links"><a href="../../index.html">Home</a><a href="../../projects.html" class="active">Research</a><a href="../../publications.html">Publications</a><a href="../../achievements.html">Achievements</a></div></div></nav>
+<main class="wrap-narrow">
+<header class="p-head">
+  <div class="kicker">RSJ 2022 · International Session</div>
+  <h1>A Spiral Classifier for Robust Pipette-Tip Attachment</h1>
+  <p class="authors"><span class="me"><b>Junbo Zhang</b></span> et al.</p>
+  <div class="affils"><span>Graduate School of Engineering Science, The University of Osaka</span></div>
+  <p class="venue-line">The 40th Annual Conference of the Robotics Society of Japan (RSJ 2022), International Session, 2022 <span class="badge award">Best Presentation Award Finalist</span></p>
+  <div class="btns"><a class="btn" href="https://www.rsj.or.jp/en/info/awards/category/ins"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8" fill="none" stroke="currentColor" stroke-width="2"/></svg>Award</a><a class="btn ghost" href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5v16h3M16 4h3v16h-3" fill="none" stroke="currentColor" stroke-width="2"/></svg>BibTeX</a></div>
+</header>
+
+<p class="tldr"><b>In short.</b> To put a tip on a pipette, the robot has to line the pipette shaft up with the tip to within about a millimetre,
+  which an uncalibrated robot and camera cannot do directly. This talk treats the alignment as image classification:
+  each class is a known offset on a spiral around the tip, so the predicted class directly gives the correction move.</p>
+
+<div class="grid2">
+  <figure class="figure"><img src="img/fig9_spiral_data.jpg" alt="Collecting training images along the spiral" width="1000" height="1034">
+    <figcaption>Moving the pipette shaft along the spiral, the two wrist-camera views, and the merged crops used for training.</figcaption></figure>
+  <figure class="figure"><img src="img/fig10_spiral.jpg" alt="Spiral of offset classes" width="1309" height="1052">
+    <figcaption>Offset classes on concentric hexagons. A deviated position is classified to a node and moved by that node’s offset.</figcaption></figure>
+</div>
+<p class="small muted">Figures from our T-ASE paper, which uses the same spiral classifier.</p>
+
+<section class="p-sec" id="recognition">
+  <h2>Recognition</h2>
+  <ul class="ilist">
+    <li><span class="badge award">2022</span> <span class="t">International Session Best Presentation Award, Finalist</span> ·
+      The Robotics Society of Japan, 40th Annual Conference · <a href="https://www.rsj.or.jp/en/info/awards/category/ins">award list</a></li>
+  </ul>
+</section>
+
+<section class="p-sec" id="related">
+  <h2>Related Work</h2>
+  <div class="cards">
+    <article class="pcard"><a class="thumb" href="../pipette-tase/index.html"><img src="../pipette-tase/img/thumb.jpg" alt=""></a>
+      <div class="body"><div class="venue">IEEE T-ASE · 2024</div><a class="title" href="../pipette-tase/index.html">Integrating a Pipette Into a Robot Manipulator With Uncalibrated Vision and TCP for Liquid Handling</a></div></article>
+  </div>
+</section>
+
+<section class="p-sec" id="paper">
+  <h2>Paper</h2>
+  <div class="papercard nothumb">
+    
+    <div>
+      <p class="ptitle">A Spiral Classifier for Robust Pipette-Tip Attachment</p>
+      <p><span class="me"><b>Junbo Zhang</b></span> et al.</p>
+      <p class="muted">The 40th Annual Conference of the Robotics Society of Japan (RSJ 2022), International Session, 2022</p>
+      <p><a href="https://www.rsj.or.jp/en/info/awards/category/ins">[Award]</a> <a href="#bibtex">[BibTeX]</a></p>
+    </div>
+  </div>
+</section>
+<section class="p-sec" id="bibtex">
+  <h2>BibTeX</h2>
+  <div class="bibtex"><button type="button" class="copy-btn" data-copy="bib-pipette-spiral">Copy</button><pre id="bib-pipette-spiral">@inproceedings{zhang2022spiral,
+  title     = {A Spiral Classifier for Robust Pipette-Tip Attachment},
+  author    = {Zhang, Junbo and others},
+  booktitle = {Proceedings of the 40th Annual Conference of the Robotics Society
+               of Japan (RSJ), International Session},
+  year      = {2022}
+}</pre></div>
+</section>
+<div class="pnav"><a href="../pipette-calibration/index.html"><span class="lbl">← Newer</span>Autonomous Pipette Calibration</a><span></span></div>
+<p class="small" style="margin-top:26px"><a href="../../index.html">← Back to homepage</a> · <a href="../../projects.html">All projects</a></p>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2026 Junbo Zhang · Harada Lab, Graduate School of Engineering Science, The University of Osaka</p>
+    <p>Last updated December 2026</p>
+  </div>
+</footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>
