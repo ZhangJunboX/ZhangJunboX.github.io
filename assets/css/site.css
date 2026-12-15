@@ -554,3 +554,24 @@ img[style*="--mw"] { max-width: min(100%, var(--mw)); }
 .tight-list { margin: 8px 0 10px; padding-left: 1.2em; } .tight-list li { margin: 4px 0; font-size: .94rem; color: var(--ink-2); line-height: 1.55; }
 .tight-list.key li::marker { color: var(--accent); }
 @media (max-width: 860px) { .contrib, .ca, .sx-grid { grid-template-columns: minmax(0, 1fr); } .ca-cap-text { min-height: 0; } }
+.contrib-list { margin: 4px 0 6px; padding-left: 1.3em; }
+.contrib-list li { margin: 6px 0; color: var(--ink-2); line-height: 1.6; }
+
+/* ---- Capper 3D viewer ---- */
+.ca-stage { position: relative; border-radius: 8px; overflow: hidden; background: linear-gradient(#fbfcfd, #e4e8ed); }
+.ca-canvas { display: block; width: 100%; cursor: grab; }
+.ca-canvas:active { cursor: grabbing; }
+.ca-labels span { position: absolute; transform: translate(6px, -50%); font-size: 12px; color: #3f4650; background: rgba(255,255,255,.72);
+  padding: 0 4px; border-radius: 3px; pointer-events: none; white-space: nowrap; }
+.ca-q { position: absolute; left: 12px; top: 10px; font-size: 13px; font-weight: 600; color: #24292f; }
+.ca-note { position: absolute; left: 12px; top: 30px; font-size: 12px; color: #b4232a; }
+.ca-reset { position: absolute; right: 10px; top: 8px; font: inherit; font-size: 12px; padding: 3px 9px; border-radius: 999px;
+  border: 1px solid var(--line-2); background: rgba(255,255,255,.85); color: var(--ink-2); cursor: pointer; }
+.ca-toggles { display: flex; gap: 16px; font-size: .88rem; color: var(--ink-2); margin-bottom: 8px; }
+.ca-toggles input { accent-color: var(--accent); }
+.ca-fallback, .sx-fallback { display: none; width: 100%; }
+.ca.no-webgl .ca-fallback, .sx.no-webgl .sx-fallback { display: block; }
+.ca.no-webgl canvas, .ca.no-webgl .ca-reset, .ca.no-webgl .ca-toggles, .sx.no-webgl .sx-grid { display: none; }
+.sx-fig { position: relative; background: linear-gradient(#fbfcfd, #e4e8ed); padding: 0; overflow: hidden; }
+.sx-fig canvas { display: block; width: 100%; }
+.sx-lbls span { position: absolute; transform: translate(-50%, -50%); font-size: 12px; font-weight: 600; color: #24292f; pointer-events: none; }

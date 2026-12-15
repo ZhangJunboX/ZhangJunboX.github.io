@@ -36,31 +36,36 @@
   and lets it go when the robot pushes it out.</p>
 
 <section class="p-sec" id="contributions">
-  <h2>What Is New</h2>
-  <div class="contrib">
-    <div><span class="n">1</span><h3>One servo, three jobs</h3>
-      <p>The servo opens, closes and presses the lid, and catches the ejected tube. A passive cross bar that the Rocker can push up but not pull down
-        does the work of a second motor.</p></div>
-    <div><span class="n">2</span><h3>A seat that grips in one direction</h3>
-      <p>Rubber only at the back-top of a smooth sleeve wedges the tube while the lid pulls on it, and is not touched when the tube is pushed out.
-        No clamp, no extra actuator, no moving part.</p></div>
-    <div><span class="n">3</span><h3>A model that picks the layout</h3>
-      <p>A planar quasi-static model predicts self-locking once the rubber’s friction coefficient reaches 1.32. Tests with four rubber layouts
-        match its predictions.</p></div>
-  </div>
-  <p class="muted small">Earlier cappers hold the tube down with pressing members, some driven by their own motor. Here the holding force comes from the opening force itself.</p>
+  <h2>Contributions</h2>
+  <ol class="contrib-list">
+    <li>A capper that opens, closes and presses a hinged lid, and catches the ejected tube, with one servo. The cross bar that lifts the tab is passive
+      and coupled to the Rocker in one direction only, which replaces the second motor of earlier cappers.</li>
+    <li>A seat that holds the tube against the opening pull without a clamp: a smooth sleeve with rubber only at the back-top, where the tube presses
+      only during opening. Earlier cappers hold the tube down with pressing members, some driven by their own motor.</li>
+    <li>A planar quasi-static model that predicts which rubber layout self-locks (friction coefficient of 1.32 or more at the back-top),
+      checked with four layouts on a prototype.</li>
+  </ol>
 </section>
 
 <section class="p-sec" id="how">
   <h2>How It Works</h2>
   <div id="capper-anim" class="ca">
-    <div class="ca-stage"></div>
+    <div class="ca-stage">
+      <canvas class="ca-canvas" aria-label="3D model of the capper going through one cycle"></canvas>
+      <div class="ca-labels" aria-hidden="true"></div>
+      <div class="ca-q"></div><div class="ca-note"></div>
+      <button type="button" class="ca-reset">Reset view</button>
+      <img class="ca-fallback" src="img/fig2_cycle.jpg" alt="Four CAD views of one cycle" loading="lazy">
+    </div>
     <div class="ca-side">
       <div class="ca-cap"><div class="ca-cap-title"></div><p class="ca-cap-text"></p></div>
       <div class="ca-chips"><button type="button" class="ca-chip" data-step="0">Home</button><button type="button" class="ca-chip" data-step="1">Open</button><button type="button" class="ca-chip" data-step="2">Close and press</button><button type="button" class="ca-chip" data-step="3">Catch pose</button><button type="button" class="ca-chip" data-step="4">Eject</button><button type="button" class="ca-chip" data-step="5">Catch</button></div>
       <div class="ca-ctrl"><button type="button" class="ca-play" aria-pressed="true">Pause</button>
         <input type="range" class="ca-slider" min="0" max="1000" value="0" aria-label="Animation time"></div>
-      <p class="muted small">Side section through the tube axis. Part shapes are simplified; pivot positions and servo angles follow the paper.</p>
+      <div class="ca-toggles"><label><input type="checkbox" class="ca-sec"> Section view</label>
+        <label><input type="checkbox" class="ca-lab" checked> Labels</label></div>
+      <p class="muted small">Drag to rotate. A simplified model built from the paper’s figures: pivot positions, tube size and servo angles follow the paper,
+        other dimensions are estimates.</p>
     </div>
   </div>
   <div class="callout"><b>The trick.</b> The cross bar is not fixed to the Rocker. It follows the Rocker while opening and is left on the seat while closing,
@@ -81,11 +86,15 @@
       <button type="button" class="sx-btn" data-lay="top">Top only (proposed)</button>
     </div>
     <div class="sx-grid">
-      <div class="sx-open"><h3>Opening</h3><div class="sx-fig"></div><p class="sx-model"></p><p class="sx-meas"></p></div>
-      <div class="sx-eject"><h3>Ejection</h3><div class="sx-fig"></div><p class="sx-model"></p><p class="sx-meas"></p></div>
+      <div class="sx-open"><h3>Opening</h3><div class="sx-fig"><canvas aria-label="Section of the seat during opening"></canvas><div class="sx-lbls" aria-hidden="true"></div></div>
+        <p class="sx-model"></p><p class="sx-meas"></p></div>
+      <div class="sx-eject"><h3>Ejection</h3><div class="sx-fig"><canvas aria-label="Section of the seat during ejection"></canvas><div class="sx-lbls" aria-hidden="true"></div></div>
+        <p class="sx-model"></p><p class="sx-meas"></p></div>
     </div>
+    <img class="sx-fallback" src="img/fig_layouts.jpg" alt="The four rubber layouts in opening and ejection" loading="lazy">
     <p class="sx-verdict"></p>
-    <p class="muted small">Red: normal forces from the wall. Green: friction on the tube, thick where it acts on rubber. Black: rubber. Tilt exaggerated.</p>
+    <p class="muted small">Section through the tube axis. Red: normal forces from the wall. Green: friction on the tube, thick where it acts on rubber.
+      Black strip: rubber. Tilt exaggerated.</p>
   </div>
   <details class="more-box"><summary>Model details</summary>
     <ul class="tight-list">
@@ -144,6 +153,8 @@
   </ul>
 </section>
 
+<script src="../../assets/js/vendor/three.min.js" defer></script>
+<script src="../../assets/js/vendor/OrbitControls.js" defer></script>
 <script src="capper-anim.js" defer></script>
 
 
