@@ -10,7 +10,7 @@
 </head>
 <body>
 
-<nav class="topnav" aria-label="Site"><div class="inner"><a class="brand" href="index.html">Junbo Zhang</a><div class="links"><a href="index.html" class="active">Home</a><a href="projects.html">Research</a><a href="publications.html">Publications</a><a href="achievements.html">Achievements</a></div></div></nav>
+<nav class="topnav" aria-label="Site"><div class="inner"><a class="brand" href="index.html">Junbo Zhang</a><div class="links"><a href="index.html" class="active">Home</a><a href="publications.html">Publications</a><a href="achievements.html">Achievements</a></div></div></nav>
 <div class="layout">
 <aside class="side">
   <img class="side-photo" src="assets/img/photo.jpg" alt="Junbo Zhang" width="560" height="700">
@@ -43,7 +43,7 @@
 </header>
 
 <section class="msec" id="research">
-  <h2>Research <a class="more" href="projects.html">All projects →</a></h2>
+  <h2>Research</h2>
 
   <article class="work" id="w-pipette">
     <div class="media"><figure class="yt-wrap">
@@ -57,7 +57,8 @@
       <h3><a href="projects/pipette-tase/index.html">A robot that pipettes with an unmodified manual pipette</a></h3>
       <p>A modified parallel gripper holds the pipette and presses its plunger and ejector. Two uncalibrated wrist cameras and a learned
         classifier line the pipette up with its tips.</p>
-      <p class="result">100 % tip attachment in our experiments; used at RIKEN to dispense reagents onto 96 Arabidopsis plants.</p>
+      <p class="result">In four random rack placements, 378 of 384 tips were attached and used. All six failures came from the placement
+        nearest the robot, where the taught rack pose was off by more than 4.5 mm.</p>
       <p class="ev">IEEE T-ASE 2024 · <a href="https://doi.org/10.1109/TASE.2023.3312657">paper</a> ·
         <a href="https://arxiv.org/abs/2207.01214">arXiv</a> · <a href="projects/pipette-tase/index.html#video">paper video (3:43)</a> ·
         <a href="projects/pipette-tase/index.html">project page</a></p>
@@ -73,10 +74,11 @@
   <figcaption><b>Demonstration of the gripper</b> · 0:25 · <a href="https://www.youtube.com/watch?v=tPv1S8uHi-o">YouTube</a></figcaption>
 </figure></div>
     <div class="txt">
-      <h3><a href="projects/rack-gripper/index.html">A palm-sized gripper with a 132 mm stroke</a></h3>
+      <h3><a href="projects/rack-gripper/index.html">A 65 mm-wide gripper with a 132 mm stroke</a></h3>
       <p>Rack-and-pinion layers stacked into a telescoping mechanism multiply the finger stroke. Flipping the driven rack in each layer keeps
         the hand at palm width until the opening exceeds it.</p>
-      <p class="result">132 mm stroke from a 65 mm-wide hand: a stroke-to-width ratio of 2.03, against 1.11 for a Robotiq 2F-140.</p>
+      <p class="result">Stroke-to-width ratio 2.03, against 1.11 for a Robotiq 2F-140. Mean positioning error 0.82 mm opening and
+        0.55 mm closing, measured at 11 points over the stroke.</p>
       <p class="ev">ROBOMECH 2025 · ROBOMECH Award 2026 · Japanese Patent No. 7791600 ·
         <a href="projects/rack-gripper/index.html">project page</a></p>
     </div>
@@ -87,19 +89,21 @@
     <div class="txt">
       <h3><a href="projects/capper/index.html">A one-servo capper for hinged-lid microtubes</a></h3>
       <p>One servo opens, closes and presses the lid. A seat that grips the tube in one direction only replaces a clamp.</p>
+      <p class="result">With rubber only at the back-top of the seat, the tube stayed put while the lid opened and needed 9.55 N to eject,
+        against 54.86 N with rubber all around (30 trials each).</p>
       <p class="ev">Manuscript in preparation · <a href="projects/capper/index.html">project page</a></p>
     </div>
   </article>
 </section>
 
 <section class="msec" id="publications">
-  <h2>Publications <a class="more" href="publications.html">BibTeX and co-authored work →</a></h2>
+  <h2>Publications <a class="more" href="publications.html">Co-authored work and patents →</a></h2>
   <ul class="hpubs">
     <li><span class="k">Journal</span><div><a class="t" href="projects/pipette-tase/index.html">Integrating a Pipette Into a Robot Manipulator With Uncalibrated Vision and TCP for Liquid Handling</a><div class="a"><b>J. Zhang</b>, W. Wan*, N. Tanaka, M. Fujita, K. Takahashi, K. Harada</div><div class="v"><i>IEEE Transactions on Automation Science and Engineering</i>, 2024 · <a href="projects/pipette-tase/index.html">project</a> · <a href="https://doi.org/10.1109/TASE.2023.3312657">paper</a> · <a href="https://arxiv.org/abs/2207.01214">arxiv</a> · <a href="https://www.youtube.com/watch?v=QU8uzNsG83I">video</a></div></div></li>
     <li><span class="k">Conference</span><div><a class="t" href="projects/rack-gripper/index.html">Compact Two-Finger Parallel Gripper with Large Stroke Using Multi-Stage Rack and Pinion</a><div class="a"><b>J. Zhang</b>, W. Wan, X. Yuan, K. Harada</div><div class="v">ROBOMECH 2025 (in Japanese) · ROBOMECH Award · <a href="projects/rack-gripper/index.html">project</a> · <a href="https://www.youtube.com/watch?v=tPv1S8uHi-o">video</a></div></div></li>
-    <li><span class="k">Conference</span><div><a class="t" href="projects/leaf-stimulation/index.html">Robotic Experiment for Chemical Stimulation on Single-leaf Samples in Plant Biology</a><div class="a"><b>J. Zhang</b>, W. Wan, N. Tanaka, M. Fujita, K. Takahashi, K. Harada</div><div class="v">ICAM 2024 · <a href="projects/leaf-stimulation/index.html">project</a> · <a href="https://www.youtube.com/watch?v=66N42HUH1io">video</a></div></div></li>
-    <li><span class="k">Conference</span><div><a class="t" href="projects/pipette-calibration/index.html">Autonomous Pipette Calibration Using a Robot and a Precision Balance</a><div class="a"><b>J. Zhang</b>, W. Wan, N. Tanaka, M. Fujita, K. Takahashi, K. Harada</div><div class="v">ROBOMECH 2023 (in Japanese) · <a href="projects/pipette-calibration/index.html">project</a> · <a href="https://doi.org/10.1299/jsmermd.2023.2A1-B17">J-STAGE</a> · <a href="https://www.youtube.com/watch?v=zeDdn4q88JU">video</a></div></div></li>
-    <li><span class="k">Conference</span><div><a class="t" href="projects/pipette-spiral/index.html">A Spiral Classifier for Robust Pipette-Tip Attachment</a><div class="a"><b>J. Zhang</b> et al.</div><div class="v">RSJ 2022, International Session · Best Presentation Award finalist · <a href="projects/pipette-spiral/index.html">project</a></div></div></li>
+    <li><span class="k">Conference</span><div><a class="t" href="projects/pipette-tase/index.html#leaf">Robotic Experiment for Chemical Stimulation on Single-leaf Samples in Plant Biology</a><div class="a"><b>J. Zhang</b>, W. Wan, N. Tanaka, M. Fujita, K. Takahashi, K. Harada</div><div class="v">ICAM 2024 · <a href="projects/pipette-tase/index.html#leaf">details</a> · <a href="https://www.youtube.com/watch?v=66N42HUH1io">video</a></div></div></li>
+    <li><span class="k">Conference</span><div><a class="t" href="projects/pipette-tase/index.html#calibration">Autonomous Pipette Calibration Using a Robot and a Precision Balance</a><div class="a"><b>J. Zhang</b>, W. Wan, N. Tanaka, M. Fujita, K. Takahashi, K. Harada</div><div class="v">ROBOMECH 2023 (in Japanese) · <a href="projects/pipette-tase/index.html#calibration">details</a> · <a href="https://doi.org/10.1299/jsmermd.2023.2A1-B17">J-STAGE</a> · <a href="https://www.youtube.com/watch?v=zeDdn4q88JU">video</a></div></div></li>
+    <li><span class="k">Conference</span><div><a class="t" href="projects/pipette-tase/index.html#spiral">A Spiral Classifier for Robust Pipette-Tip Attachment</a><div class="a"><b>J. Zhang</b> et al.</div><div class="v">RSJ 2022, International Session · Best Presentation Award finalist · <a href="projects/pipette-tase/index.html#spiral">details</a></div></div></li>
     <li><span class="k">Manuscript</span><div><a class="t" href="projects/capper/index.html">A Single-Servo Capper for Hinged-Lid Microtubes With a Direction-Selective Friction Seat</a><div class="a"><b>J. Zhang</b>, W. Wan*, M. Fujita, R. Sato, N. Tanaka, M. Hirai, K. Harada, K. Takahashi</div><div class="v">In preparation, 2026 · <a href="projects/capper/index.html">project</a></div></div></li>
   </ul>
 </section>

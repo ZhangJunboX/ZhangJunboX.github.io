@@ -10,7 +10,7 @@
 </head>
 <body>
 
-<nav class="topnav" aria-label="Site"><div class="inner"><a class="brand" href="../../index.html">Junbo Zhang</a><div class="links"><a href="../../index.html">Home</a><a href="../../projects.html" class="active">Research</a><a href="../../publications.html">Publications</a><a href="../../achievements.html">Achievements</a></div></div></nav>
+<nav class="topnav" aria-label="Site"><div class="inner"><a class="brand" href="../../index.html">Junbo Zhang</a><div class="links"><a href="../../index.html">Home</a><a href="../../publications.html">Publications</a><a href="../../achievements.html">Achievements</a></div></div></nav>
 <main class="wrap-narrow">
 <header class="p-head">
   <div class="kicker">ROBOMECH 2025 · in Japanese</div>
@@ -33,7 +33,7 @@
     <figcaption>The prototype (a), its basic and two-gear layers (b), linear guides and connecting plate (c.1), and the motor drive (c.2).</figcaption></figure>
 </div>
 
-<div class="stats" role="list"><div class="stat" role="listitem"><div class="v">132<span class='u'>mm</span></div><div class="k">full stroke of the two-layer prototype</div></div><div class="stat" role="listitem"><div class="v">65<span class='u'>mm</span></div><div class="k">hand width, unchanged for openings up to about 65 mm</div></div><div class="stat" role="listitem"><div class="v">2.03</div><div class="k">stroke-to-hand-width ratio (stock COBOTTA gripper: 0.50)</div></div><div class="stat" role="listitem"><div class="v">≈70<span class='u'>N</span></div><div class="k">average finger force between 20 and 50 mm</div></div></div>
+<dl class="facts"><dt>Size</dt><dd>132 mm stroke, 65 mm hand width; the width stays at 65 mm for openings up to about 65 mm.</dd><dt>Positioning</dt><dd>Motion capture at 11 points over the stroke: mean absolute error 0.82 mm opening and 0.55 mm closing, at most 1.63 mm.</dd><dt>Force</dt><dd>Five closings at each of five positions: about 70 N per finger between 20 and 50 mm, 81 % of the 86.4 N ideal bound.</dd><dt>Grasp planning</dt><dd>Simulation with 23 YCB objects against four other grippers: highest success rate on 13 objects in an open workspace.</dd></dl>
 
 <section class="p-sec" id="idea">
   <h2>Key Idea</h2>
@@ -72,6 +72,9 @@
       </div>
       <p>In simulated grasp planning with 23 YCB objects, the proposed gripper had the highest success rate for 13 objects in an open workspace,
         and combined high success rates with large candidate sets in a confined corner.</p>
+      <p><span class="muted">Limitations.</span> At the 10 mm position the measured force dropped to about 58 N because the test stage reached its stop.
+        The lowest simulated success was for the small marker, which is thin compared with the fingers. The force model ignores friction and compliance.
+        The microplate task below is a demonstration, not a repeated trial.</p>
     </div>
   </div>
 
@@ -126,8 +129,8 @@
   note      = {In Japanese}
 }</pre></div>
 </section>
-<div class="pnav"><a href="../capper/index.html"><span class="lbl">← Newer</span>Single-Servo Microtube Capper</a><a href="../leaf-stimulation/index.html" style="text-align:right"><span class="lbl">Older →</span>Chemical Stimulation of Single-Leaf Samples</a></div>
-<p class="small" style="margin-top:26px"><a href="../../index.html">← Back to homepage</a> · <a href="../../projects.html">All projects</a></p>
+<div class="pnav"><a href="../capper/index.html"><span class="lbl">← Newer</span>Single-Servo Microtube Capper</a><a href="../pipette-tase/index.html" style="text-align:right"><span class="lbl">Older →</span>Robotic Pipetting with a Manual Pipette</a></div>
+<p class="small" style="margin-top:26px"><a href="../../index.html">← Back to homepage</a> · <a href="../../publications.html">All publications</a></p>
 </main>
 
 <footer class="footer">

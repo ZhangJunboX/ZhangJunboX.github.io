@@ -10,7 +10,7 @@
 </head>
 <body>
 
-<nav class="topnav" aria-label="Site"><div class="inner"><a class="brand" href="../../index.html">Junbo Zhang</a><div class="links"><a href="../../index.html">Home</a><a href="../../projects.html" class="active">Research</a><a href="../../publications.html">Publications</a><a href="../../achievements.html">Achievements</a></div></div></nav>
+<nav class="topnav" aria-label="Site"><div class="inner"><a class="brand" href="../../index.html">Junbo Zhang</a><div class="links"><a href="../../index.html">Home</a><a href="../../publications.html">Publications</a><a href="../../achievements.html">Achievements</a></div></div></nav>
 <main class="wrap-narrow">
 <header class="p-head">
   <div class="kicker">IEEE T-ASE · 2024</div>
@@ -33,7 +33,7 @@
     <figcaption>(a) Pipetting by hand. (b) Putting on a tip needs precise positioning. (c) The robot doing the same task.</figcaption></figure>
 </div>
 
-<div class="stats" role="list"><div class="stat" role="listitem"><div class="v">91</div><div class="k">offset classes around the tip, 416 images each</div></div><div class="stat" role="listitem"><div class="v">&lt;1.0<span class='u'>mm</span></div><div class="k">in-plane prediction error with ViT, over 3,000 random offsets</div></div><div class="stat" role="listitem"><div class="v">100<span class='u'>%</span></div><div class="k">tip attachment with both cameras (ResNet50 and ViT)</div></div><div class="stat" role="listitem"><div class="v">0.87</div><div class="k">average correction steps before attaching a tip (ViT)</div></div></div>
+<dl class="facts"><dt>Tip attachment</dt><dd>Rack at the centre of the base: 100 % with two cameras and ResNet50 or ViT; 92.7–96.9 % with auto-encoder features and KNN or SVM; 87.5–99.0 % with one camera.</dd><dt>Full task</dt><dd>Attach, aspirate, dispense and dispose for every tip of a 96-tip rack, in four random rack and plate placements: 96, 96, 90 and 96 tips succeeded.</dd><dt>Failures</dt><dd>All six came from the placement nearest the robot. Teaching it needed a large arm rotation, the taught rack pose was off by more than 4.5 mm, and tips far from the first taught tip were missed.</dd><dt>Calibration</dt><dd>None for the cameras or the tool centre point. Labware poses come from direct teaching.</dd></dl>
 
 <section class="p-sec" id="method">
   <h2>How It Works</h2>
@@ -95,6 +95,14 @@
     </div>
   </div>
 
+  <h3>Full dispensing task in four random placements</h3>
+  <figure class="figure"><img src="img/fig17_dispensing.jpg" alt="Results of four random rack placements" width="1200" height="785" style="max-width:720px">
+    <figcaption>(a) Taught rack and plate poses and successful tips. (b) Infeasible goal poses met by the planner at each tip.
+      (c) Correction steps at each tip. Crossed cells are failures.</figcaption></figure>
+  <p>The failures in placement (iii) came from the rack sitting close to the robot: the arm had to be rotated far to reach the first tip during teaching,
+    which added absolute positioning error to the taught pose. The same placement also shows a second failure mode: when the classifier mistakes a deviation
+    for a neighbouring class, the correction moves the shaft the wrong way and more steps are needed.</p>
+
   <h3>Working next to RIKEN’s plant-phenotyping system</h3>
   <figure class="figure"><img src="img/fig18_ripps.jpg" alt="The robot dispensing chemicals to plant pots in RIPPS" width="1400" height="764">
     <figcaption>The robot installed beside RIPPS. After the phenotyping cameras observe a pot, the robot attaches a tip and doses the plant.</figcaption></figure>
@@ -111,6 +119,43 @@
   </a>
   <figcaption><b>Integrating a Manual Pipette into a Collaborative Robot Manipulator for Flexible Liquid Dispensing</b> · 3:43 · <a href="https://www.youtube.com/watch?v=QU8uzNsG83I">YouTube</a></figcaption>
 </figure>
+</section>
+
+<section class="p-sec" id="related">
+  <h2>Related Papers</h2>
+  <div class="rel" id="spiral">
+    <h3>Earlier version of the tip alignment · RSJ 2022</h3>
+    <p class="cite">A Spiral Classifier for Robust Pipette-Tip Attachment · J. Zhang et al. · 40th Annual Conference of the Robotics Society of Japan,
+      International Session, 2022 · Best Presentation Award finalist (<a href="https://www.rsj.or.jp/en/info/awards/category/ins">award list</a>)</p>
+    <p>First presentation of the spiral classifier described in step 3 above.</p>
+  </div>
+  <div class="rel" id="calibration">
+    <h3>Checking pipetted volumes with a balance · ROBOMECH 2023</h3>
+    <p class="cite">ロボットと精密天秤を用いたピペットの自律校正 (Autonomous Pipette Calibration Using a Robot and a Precision Balance) ·
+      J. Zhang, W. Wan, N. Tanaka, M. Fujita, K. Takahashi, K. Harada · ROBOMECH 2023, 2A1-B17, in Japanese ·
+      <a href="https://doi.org/10.1299/jsmermd.2023.2A1-B17">J-STAGE</a></p>
+    <p>The robot dispenses onto a precision microbalance and reads the balance’s display with its camera, because lab instruments are usually not connected to the robot.</p>
+    <figure class="yt-wrap">
+  <a class="yt" data-yt="zeDdn4q88JU" href="https://www.youtube.com/watch?v=zeDdn4q88JU" target="_blank" rel="noopener" aria-label="Play video: Automatically Examining the Output Volume of a Pipette">
+    <img src="https://i.ytimg.com/vi/zeDdn4q88JU/hqdefault.jpg" alt="" loading="lazy">
+    <span class="yt-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg></span>
+  </a>
+  <figcaption><b>Automatically Examining the Output Volume of a Pipette</b> · 2:11 · <a href="https://www.youtube.com/watch?v=zeDdn4q88JU">YouTube</a></figcaption>
+</figure>
+  </div>
+  <div class="rel" id="leaf">
+    <h3>Dosing single leaves at RIKEN · ICAM 2024</h3>
+    <p class="cite">Robotic Experiment for Chemical Stimulation on Single-leaf Samples in Plant Biology ·
+      J. Zhang, W. Wan, N. Tanaka, M. Fujita, K. Takahashi, K. Harada · JSME ICAM 2024</p>
+    <p>The system above applied to chemical-stimulation experiments on single <i>Arabidopsis</i> leaves beside RIPPS (photo above).</p>
+    <figure class="yt-wrap">
+  <a class="yt" data-yt="66N42HUH1io" href="https://www.youtube.com/watch?v=66N42HUH1io" target="_blank" rel="noopener" aria-label="Play video: Using a Robot with a Pipette to Dispense Chemicals to the Largest Leaves of Arabidopsis Plants">
+    <img src="https://i.ytimg.com/vi/66N42HUH1io/hqdefault.jpg" alt="" loading="lazy">
+    <span class="yt-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg></span>
+  </a>
+  <figcaption><b>Using a Robot with a Pipette to Dispense Chemicals to the Largest Leaves of Arabidopsis Plants</b> · 2:23 · <a href="https://www.youtube.com/watch?v=66N42HUH1io">YouTube</a></figcaption>
+</figure>
+  </div>
 </section>
 
 <section class="p-sec" id="press">
@@ -143,10 +188,40 @@
   pages   = {5503--5522},
   year    = {2024},
   doi     = {10.1109/TASE.2023.3312657}
+}
+
+@inproceedings{zhang2022spiral,
+  title     = {A Spiral Classifier for Robust Pipette-Tip Attachment},
+  author    = {Zhang, Junbo and others},
+  booktitle = {Proceedings of the 40th Annual Conference of the Robotics Society
+               of Japan (RSJ), International Session},
+  year      = {2022}
+}
+
+@inproceedings{zhang2023calibration,
+  title     = {ロボットと精密天秤を用いたピペットの自律校正
+               (Autonomous Pipette Calibration Using a Robot and a Precision Balance)},
+  author    = {Zhang, Junbo and Wan, Weiwei and Tanaka, Nobuyuki and Fujita, Miki
+               and Takahashi, Koichi and Harada, Kensuke},
+  booktitle = {Proceedings of the JSME Conference on Robotics and Mechatronics (ROBOMECH)},
+  pages     = {2A1-B17},
+  year      = {2023},
+  doi       = {10.1299/jsmermd.2023.2A1-B17},
+  note      = {In Japanese}
+}
+
+@inproceedings{zhang2024leaf,
+  title     = {Robotic Experiment for Chemical Stimulation on Single-leaf Samples
+               in Plant Biology},
+  author    = {Zhang, Junbo and Wan, Weiwei and Tanaka, Nobuyuki and Fujita, Miki
+               and Takahashi, Koichi and Harada, Kensuke},
+  booktitle = {Proceedings of the JSME International Conference on Advanced
+               Mechatronics (ICAM)},
+  year      = {2024}
 }</pre></div>
 </section>
-<div class="pnav"><a href="../leaf-stimulation/index.html"><span class="lbl">← Newer</span>Chemical Stimulation of Single-Leaf Samples</a><a href="../pipette-calibration/index.html" style="text-align:right"><span class="lbl">Older →</span>Autonomous Pipette Calibration</a></div>
-<p class="small" style="margin-top:26px"><a href="../../index.html">← Back to homepage</a> · <a href="../../projects.html">All projects</a></p>
+<div class="pnav"><a href="../rack-gripper/index.html"><span class="lbl">← Newer</span>Multi-Stage Rack-and-Pinion Gripper</a><span></span></div>
+<p class="small" style="margin-top:26px"><a href="../../index.html">← Back to homepage</a> · <a href="../../publications.html">All publications</a></p>
 </main>
 
 <footer class="footer">
