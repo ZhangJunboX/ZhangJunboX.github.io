@@ -20,7 +20,7 @@
 </head>
 <body>
 
-<nav class="topnav" aria-label="Site"><div class="inner"><a class="brand" href="index.html">Junbo Zhang</a><div class="links"><a href="index.html" class="active">Home</a><a href="publications.html">Publications</a></div></div></nav>
+<nav class="topnav" aria-label="Site"><div class="inner"><a class="brand" href="index.html">Junbo Zhang</a><div class="links"><a href="index.html" class="active">Home</a><a href="projects.html">Research</a><a href="publications.html">Publications</a></div></div></nav>
 <div class="layout">
 <aside class="side">
   <img class="side-photo" src="assets/img/photo.jpg" alt="Junbo Zhang" width="560" height="700">
@@ -46,66 +46,32 @@
     I design end-effectors that let a collaborative robot use the tools scientists already have, and grippers that open wide but stay small,
     with plant-biology experiments at <a href="https://www.bdr.riken.jp/en/">RIKEN BDR</a> as a testbed.</p>
   <ul class="proof" aria-label="Highlights">
-    <li><a href="#w-pipette">IEEE T-ASE 2024</a></li>
+    <li><a href="projects/pipette-tase/index.html">IEEE T-ASE 2024</a></li>
     <li><a href="#honors">ROBOMECH Award 2026</a></li>
     <li><a href="publications.html#patents">Japanese Patent No. 7791600</a></li>
-    <li><a href="#w-pipette">Used in plant experiments at RIKEN</a></li>
+    <li><a href="projects/pipette-tase/index.html#related">Used in plant experiments at RIKEN</a></li>
   </ul>
 </header>
 
 <section class="msec" id="research">
-  <h2>Research</h2>
-
-  <article class="work" id="w-pipette">
-    <div class="media"><figure class="yt-wrap">
-  <a class="yt" data-yt="66N42HUH1io" href="https://www.youtube.com/watch?v=66N42HUH1io" target="_blank" rel="noopener" aria-label="Play video: Dispensing chemicals to the largest leaves of Arabidopsis plants">
-    <img src="assets/img/home/pipetting.jpg" alt="" loading="lazy">
-    <span class="yt-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg></span>
-  </a>
-  <figcaption><b>Dispensing chemicals to the largest leaves of Arabidopsis plants</b> · 2:23 · <a href="https://www.youtube.com/watch?v=66N42HUH1io">YouTube</a></figcaption>
-</figure></div>
-    <div class="txt">
-      <h3><a href="projects/pipette-tase/index.html">A robot that pipettes with an unmodified manual pipette</a></h3>
-      <p>A modified parallel gripper holds the pipette and presses its plunger and ejector. Two uncalibrated wrist cameras and a learned
-        classifier line the pipette up with its tips.</p>
-      <p class="result">In four random rack placements, 378 of 384 tips were attached and used. All six failures came from the placement
-        nearest the robot, where the taught rack pose was off by more than 4.5 mm.</p>
-      <p class="ev">IEEE T-ASE 2024 · <a href="https://doi.org/10.1109/TASE.2023.3312657">paper</a> ·
-        <a href="https://arxiv.org/abs/2207.01214">arXiv</a> · <a href="projects/pipette-tase/index.html#video">paper video (3:43)</a> ·
-        <a href="projects/pipette-tase/index.html">project page</a></p>
-    </div>
-  </article>
-
-  <article class="work" id="w-gripper">
-    <div class="media"><figure class="yt-wrap">
-  <a class="yt" data-yt="tPv1S8uHi-o" href="https://www.youtube.com/watch?v=tPv1S8uHi-o" target="_blank" rel="noopener" aria-label="Play video: Demonstration of the gripper">
-    <img src="assets/img/home/gripper.jpg" alt="" loading="lazy">
-    <span class="yt-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg></span>
-  </a>
-  <figcaption><b>Demonstration of the gripper</b> · 0:25 · <a href="https://www.youtube.com/watch?v=tPv1S8uHi-o">YouTube</a></figcaption>
-</figure></div>
-    <div class="txt">
-      <h3><a href="projects/rack-gripper/index.html">A 65 mm-wide gripper with a 132 mm stroke</a></h3>
-      <p>Rack-and-pinion layers stacked into a telescoping mechanism multiply the finger stroke. Flipping the driven rack in each layer keeps
-        the hand at palm width until the opening exceeds it.</p>
-      <p class="result">Stroke-to-width ratio 2.03, against 1.11 for a Robotiq 2F-140. Mean positioning error 0.82 mm opening and
-        0.55 mm closing, measured at 11 points over the stroke.</p>
-      <p class="ev">Manuscript under review · earlier version at ROBOMECH 2025, ROBOMECH Award (JSME Robotics and Mechatronics Division) ·
-        Japanese Patent No. 7791600 · <a href="https://wanweiwei07.github.io/onshape/tmech_compact">CAD model</a> ·
-        <a href="projects/rack-gripper/index.html">project page</a></p>
-    </div>
-  </article>
-
-  <article class="work compact" id="w-capper">
-    <div class="media"><a href="projects/capper/index.html"><img src="projects/capper/img/fig1_capper.jpg" alt="The single-servo capper" loading="lazy"></a></div>
-    <div class="txt">
-      <h3><a href="projects/capper/index.html">A one-servo capper for hinged-lid microtubes</a></h3>
-      <p>One servo opens, closes and presses the lid. A seat that grips the tube in one direction only replaces a clamp.</p>
-      <p class="result">With rubber only at the back-top of the seat, the tube stayed put while the lid opened and needed 9.55 N to eject,
-        against 54.86 N with rubber all around (30 trials each).</p>
-      <p class="ev">Manuscript in preparation · <a href="projects/capper/index.html">project page</a></p>
-    </div>
-  </article>
+  <h2>Research <a class="more" href="projects.html">All projects →</a></h2>
+  <div class="tri">
+    <article class="topic">
+      <a href="projects/rack-gripper/index.html"><img src="assets/img/home/gripper.jpg" alt="The multi-stage rack-and-pinion gripper" loading="lazy"></a>
+      <h3><a href="projects/rack-gripper/index.html">Compact grippers with a large stroke</a></h3>
+      <p>A 65 mm-wide parallel gripper with a 132 mm stroke.</p>
+    </article>
+    <article class="topic">
+      <a href="projects/pipette-tase/index.html"><img src="assets/img/home/pipetting.jpg" alt="The pipetting robot beside RIKEN's plant-phenotyping system" loading="lazy"></a>
+      <h3><a href="projects/pipette-tase/index.html">Robotic pipetting with a manual pipette</a></h3>
+      <p>A collaborative robot that uses a scientist’s own pipette, tested on plant experiments at RIKEN.</p>
+    </article>
+    <article class="topic">
+      <a href="projects/capper/index.html"><img src="projects/capper/img/fig1_capper.jpg" alt="The single-servo microtube capper" loading="lazy"></a>
+      <h3><a href="projects/capper/index.html">One-motor devices for lab automation</a></h3>
+      <p>A one-servo capper for hinged-lid microtubes.</p>
+    </article>
+  </div>
 </section>
 
 <section class="msec" id="publications">
